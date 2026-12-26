@@ -1,0 +1,145 @@
+{
+  "width": 1600,
+  "height": 900,
+  "variables": {
+    "title": "Citrus",
+    "second": "club.",
+    "brand": "SUNDAY    /    FRUIT BAR",
+    "offer": "25% OFF",
+    "details": "Fresh juice every Friday",
+    "hours": "8 AM   –   11 AM"
+  },
+  "layers": [
+    {
+      "name": "Background",
+      "type": "solid",
+      "color": "#FFF8D6",
+      "x": 0,
+      "y": 0,
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "name": "Checks",
+      "type": "image",
+      "path": "assets/citrus-checks.png",
+      "x": 750,
+      "y": 0,
+      "width": 850,
+      "height": 900,
+      "fit": "contain"
+    },
+    {
+      "name": "Leaves",
+      "type": "image",
+      "path": "assets/citrus-leaves.png",
+      "x": 600,
+      "y": 0,
+      "width": 1000,
+      "height": 900,
+      "fit": "contain"
+    },
+    {
+      "name": "Orange",
+      "type": "image",
+      "path": "assets/citrus-orange.png",
+      "x": 974,
+      "y": 88,
+      "width": 564,
+      "height": 564,
+      "fit": "contain"
+    },
+    {
+      "name": "Lime",
+      "type": "image",
+      "path": "assets/citrus-lime.png",
+      "x": 777,
+      "y": 377,
+      "width": 436,
+      "height": 436,
+      "fit": "contain"
+    },
+    {
+      "name": "Sparkles",
+      "type": "image",
+      "path": "assets/citrus-sparkles.png",
+      "x": 503,
+      "y": 475,
+      "width": 255,
+      "height": 90,
+      "fit": "contain"
+    },
+    {
+      "name": "Title",
+      "type": "text",
+      "text": "${title}",
+      "font": "Arial-BoldMT",
+      "x": 58,
+      "y": 165,
+      "size": 209,
+      "width": 700,
+      "height": 303,
+      "color": "#132F26"
+    },
+    {
+      "name": "Second line",
+      "type": "text",
+      "text": "${second}",
+      "font": "Arial-BoldMT",
+      "x": 60,
+      "y": 350,
+      "size": 209,
+      "width": 690,
+      "height": 303,
+      "color": "#132F26"
+    },
+    {
+      "name": "Brand",
+      "type": "text",
+      "text": "${brand}",
+      "font": "Arial-BoldMT",
+      "x": 73,
+      "y": 68,
+      "size": 31,
+      "width": 668,
+      "height": 45,
+      "color": "#132F26"
+    },
+    {
+      "name": "Offer",
+      "type": "text",
+      "text": "${offer}",
+      "font": "Arial-BoldMT",
+      "x": 66,
+      "y": 606,
+      "size": 91,
+      "width": 640,
+      "height": 132,
+      "color": "#EF4A16"
+    },
+    {
+      "name": "Details",
+      "type": "text",
+      "text": "${details}",
+      "font": "ArialMT",
+      "x": 73,
+      "y": 745,
+      "size": 42,
+      "width": 662,
+      "height": 61,
+      "color": "#132F26"
+    },
+    {
+      "name": "Hours",
+      "type": "text",
+      "text": "${hours}",
+      "font": "Arial-BoldMT",
+      "x": 74,
+      "y": 822,
+      "size": 25,
+      "width": 662,
+      "height": 36,
+      "color": "#132F26"
+    }
+  ]
+}

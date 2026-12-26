@@ -1,19 +1,25 @@
 """Local template editor and layer inspector for Superstorm PSD."""
 import json
+import sys
+import tempfile
 from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from PIL import Image, ImageTk
-from superstorm_psd import build, inspect_psd
+from superstorm_psd import __version__, build, inspect_psd
 
 PAPER, INK, ACCENT = "#f5f5ef", "#17293c", "#045abb"
 FONT = "Microsoft YaHei UI"
+BASE = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
+PRESETS = {"Tide": BASE/"demo"/"print.json", **{
+    key.title(): BASE/"templates"/(key + ".json") for key in ("orbit", "bloom", "citrus")
+}}
 
 
 class Studio:
     def __init__(self, root):
         self.root = root
-        root.title("Superstorm PSD  ·  0.1.0")
+        root.title(f"Superstorm PSD  ·  {__version__}")
         root.configure(bg=PAPER)
         root.minsize(760, 510)
         root.geometry("940x620")
@@ -27,6 +33,15 @@ class Studio:
         panel = tk.Frame(root, padx=20, pady=18, bg=PAPER)
         panel.grid(row=1, column=0, sticky="nsew")
         self.button(panel, "Open template   选择模板", self.choose, INK).pack(fill="x")
+        presets = tk.Frame(panel, bg=PAPER)
+        presets.pack(fill="x", pady=(8,0))
+        self.presets = {}
+        for key, file in PRESETS.items():
+            if file.is_file():
+                btn = self.button(presets, key, lambda p=file: self.load(p), INK)
+                btn.configure(padx=5, pady=5)
+                btn.pack(side="left", expand=True, fill="x", padx=1)
+                self.presets[file] = btn
         self.name = tk.StringVar()
         tk.Label(panel, textvariable=self.name, fg=ACCENT, font=(FONT,10),
                  bg=PAPER, wraplength=250).pack(pady=10, anchor="w")
@@ -44,7 +59,7 @@ class Studio:
         self.status = tk.StringVar()
         tk.Label(root,textvariable=self.status,fg=INK,bg=PAPER,font=(FONT,10)).grid(
             row=2,column=0,columnspan=2,padx=20,pady=(0,14),sticky="w")
-        self.load(Path(__file__).parent/"demo"/"print.json")
+        self.load(PRESETS["Tide"])
 
     @staticmethod
     def button(parent, label, action, color):
@@ -67,6 +82,8 @@ class Studio:
             messagebox.showerror("Template",str(e))
             return
         self.path=path
+        for preset, btn in self.presets.items():
+            btn.configure(bg=ACCENT if path == preset else INK)
         self.name.set(path.name)
         self.inputs={}
         for w in self.fields.winfo_children():
@@ -79,8 +96,8 @@ class Studio:
             self.inputs[key]=var
         self.preview.configure(image="",text="Set the template values, then export to a new file.\n\n修改左侧变量，导出后在此预览。")
         self.status.set("Images use paths relative to the template.   图片路径相对于模板目录。")
-        if path.resolve()==(Path(__file__).parent/"demo"/"print.json").resolve():
-            sample=path.parent/"tide.png"
+        if path in PRESETS.values():
+            sample=path.parent/"tide.png" if path == PRESETS["Tide"] else path.with_suffix(".png")
             if sample.exists():
                 self.show(sample)
                 self.status.set("Sample preview   示例预览  ·  Export to refresh   导出后更新")
@@ -123,7 +140,30 @@ class Studio:
             messagebox.showerror("Inspect",str(e))
 
 
+def self_test(root):
+    root.withdraw()
+    messagebox.showerror = lambda *a, **kw: sys.exit(1)
+    studio = Studio(root)
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, path in PRESETS.items():
+            studio.load(path)
+            if not studio.preview.cget("image"):
+                return 1
+            result = build(path, Path(tmp)/(name+".psd"), {"title":"TEST"})
+            if not any(layer["kind"] == "type" for layer in result["layers"]):
+                return 1
+    return 0
+
+
 if __name__=="__main__":
     window=tk.Tk()
-    Studio(window)
+    if sys.argv[1:] == ["--self-test"]:
+        try:
+            sys.exit(self_test(window))
+        finally:
+            window.destroy()
+    studio = Studio(window)
+    window.after(140, lambda: studio.show(BASE/"demo"/"tide.png")
+                 if getattr(studio, "path", None) == PRESETS["Tide"] and
+                 (BASE/"demo"/"tide.png").is_file() else None)
     window.mainloop()

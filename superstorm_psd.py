@@ -18,7 +18,7 @@ from psd_tools import PSDImage
 from psd_tools.constants import ChannelID, Compression, Tag
 from psd_tools.psd.layer_and_mask import ChannelData, ChannelInfo
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z_0-9]*)\}")
 MAX_PIXELS = 18_000_000
 

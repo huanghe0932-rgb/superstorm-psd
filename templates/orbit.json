@@ -1,0 +1,141 @@
+{
+  "width": 1440,
+  "height": 1440,
+  "variables": {
+    "title": "Orbit",
+    "artist": "M I R A    V A L E",
+    "edition": "Nº  007",
+    "label": "PERIHELION     /     RECORDS",
+    "format": "STEREO    45 RPM"
+  },
+  "layers": [
+    {
+      "name": "Background",
+      "type": "solid",
+      "color": "#111226",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "name": "Nebula",
+      "type": "image",
+      "path": "assets/orbit-nebula.png",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1440,
+      "fit": "contain"
+    },
+    {
+      "name": "Stars",
+      "type": "image",
+      "path": "assets/orbit-stars.png",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1440,
+      "fit": "contain"
+    },
+    {
+      "name": "Rear arc",
+      "type": "image",
+      "path": "assets/orbit-rear-arc.png",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1440,
+      "fit": "contain"
+    },
+    {
+      "name": "Moon",
+      "type": "image",
+      "path": "assets/orbit-moon.png",
+      "x": 510,
+      "y": 514,
+      "width": 474,
+      "height": 474,
+      "fit": "contain"
+    },
+    {
+      "name": "Front arc",
+      "type": "image",
+      "path": "assets/orbit-front-arc.png",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1440,
+      "fit": "contain"
+    },
+    {
+      "name": "Title",
+      "type": "text",
+      "text": "${title}",
+      "font": "Georgia",
+      "x": 78,
+      "y": 96,
+      "size": 215,
+      "width": 800,
+      "height": 298,
+      "color": "#EEFAFF"
+    },
+    {
+      "name": "Artist",
+      "type": "text",
+      "text": "${artist}",
+      "font": "ArialMT",
+      "x": 89,
+      "y": 312,
+      "size": 30,
+      "width": 600,
+      "height": 44,
+      "color": "#EEFAFF"
+    },
+    {
+      "name": "Catalogue",
+      "type": "text",
+      "text": "${edition}",
+      "font": "CourierNewPSMT",
+      "x": 1202,
+      "y": 100,
+      "size": 34,
+      "width": 234,
+      "height": 49,
+      "color": "#EEFAFF"
+    },
+    {
+      "name": "Hairline",
+      "type": "solid",
+      "color": "#EEFAFF",
+      "x": 86,
+      "y": 1288,
+      "width": 1268,
+      "height": 2
+    },
+    {
+      "name": "Label",
+      "type": "text",
+      "text": "${label}",
+      "font": "Arial-BoldMT",
+      "x": 86,
+      "y": 1331,
+      "size": 24,
+      "width": 670,
+      "height": 35,
+      "color": "#EEFAFF"
+    },
+    {
+      "name": "Format",
+      "type": "text",
+      "text": "${format}",
+      "font": "CourierNewPSMT",
+      "x": 1130,
+      "y": 1331,
+      "size": 24,
+      "width": 310,
+      "height": 35,
+      "color": "#EEFAFF"
+    }
+  ]
+}

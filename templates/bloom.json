@@ -1,0 +1,147 @@
+{
+  "width": 1080,
+  "height": 1350,
+  "variables": {
+    "title": "Bloom",
+    "event": "SPRING   FLOWER   MARKET",
+    "date": "04 / 18",
+    "time": "10 am – 5 pm",
+    "venue": "Olive Square",
+    "details": "FREE ENTRY",
+    "city": "West Garden Gate"
+  },
+  "layers": [
+    {
+      "name": "Background",
+      "type": "solid",
+      "color": "#FFFAEB",
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Foliage",
+      "type": "image",
+      "path": "assets/bloom-foliage.png",
+      "x": 0,
+      "y": 259,
+      "width": 1080,
+      "height": 830,
+      "fit": "contain"
+    },
+    {
+      "name": "Companions",
+      "type": "image",
+      "path": "assets/bloom-companions.png",
+      "x": 0,
+      "y": 259,
+      "width": 1080,
+      "height": 830,
+      "fit": "contain"
+    },
+    {
+      "name": "Poppy",
+      "type": "image",
+      "path": "assets/bloom-poppy.png",
+      "x": 0,
+      "y": 259,
+      "width": 1080,
+      "height": 830,
+      "fit": "contain"
+    },
+    {
+      "name": "Title",
+      "type": "text",
+      "text": "${title}",
+      "font": "Georgia",
+      "x": 48,
+      "y": 67,
+      "size": 229,
+      "width": 800,
+      "height": 332,
+      "color": "#163C30"
+    },
+    {
+      "name": "Event",
+      "type": "text",
+      "text": "${event}",
+      "font": "Arial-BoldMT",
+      "x": 59,
+      "y": 280,
+      "size": 26,
+      "width": 550,
+      "height": 38,
+      "color": "#163C30"
+    },
+    {
+      "name": "Date",
+      "type": "text",
+      "text": "${date}",
+      "font": "ArialMT",
+      "x": 812,
+      "y": 98,
+      "size": 55,
+      "width": 262,
+      "height": 80,
+      "color": "#163C30"
+    },
+    {
+      "name": "Time",
+      "type": "text",
+      "text": "${time}",
+      "font": "ArialMT",
+      "x": 817,
+      "y": 174,
+      "size": 30,
+      "width": 253,
+      "height": 44,
+      "color": "#163C30"
+    },
+    {
+      "name": "Rule",
+      "type": "solid",
+      "color": "#163C30",
+      "x": 60,
+      "y": 1091,
+      "width": 960,
+      "height": 4
+    },
+    {
+      "name": "Venue",
+      "type": "text",
+      "text": "${venue}",
+      "font": "Georgia",
+      "x": 56,
+      "y": 1155,
+      "size": 74,
+      "width": 700,
+      "height": 107,
+      "color": "#163C30"
+    },
+    {
+      "name": "Admission",
+      "type": "text",
+      "text": "${details}",
+      "font": "Arial-BoldMT",
+      "x": 818,
+      "y": 1160,
+      "size": 27,
+      "width": 246,
+      "height": 39,
+      "color": "#163C30"
+    },
+    {
+      "name": "Gate",
+      "type": "text",
+      "text": "${city}",
+      "font": "ArialMT",
+      "x": 759,
+      "y": 1222,
+      "size": 27,
+      "width": 299,
+      "height": 39,
+      "color": "#163C30"
+    }
+  ]
+}

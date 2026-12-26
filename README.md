@@ -1,6 +1,10 @@
 # Superstorm PSD
 
-[Download v0.1.0](https://github.com/huanghe0932-rgb/superstorm-psd/releases/tag/v0.1.0) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
+[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.2.0/Superstorm-PSD-0.2.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.2.0/Superstorm-PSD-Templates-0.2.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
+
+**可编辑文字 PSD 生成器**　下载 Windows 版并完整解压，打开 **Superstorm-PSD.exe**，选一款模板，改标题，导出 PSD 和 PNG。已有 Photoshop 的用户也可直接下载模板包，在文字图层上改字。[查看新模板](templates/)
+
+Extract the entire unsigned Windows ZIP and open **Superstorm-PSD.exe**. Choose a preset, edit the fields and export to a new filename. No Python installation is required for this build.
 
 Build layered PSDs locally from a JSON layout. Change a title, swap a photo or export a series in one batch. The text stays in native type layers, with an accompanying PNG for quick review.
 
@@ -14,7 +18,7 @@ Build layered PSDs locally from a JSON layout. Change a title, swap a photo or e
 
 下载上面的 PSD 示例，选中 Title 文字层，把 TIDE 改成 WAVE，另存副本再打开。已在 Windows 的 Photoshop 2024 中实测。两张图共用一份模板，只改标题和期号。
 
-## First export · 首次导出
+## Run from source · 源码版首次导出
 
 Use Python 3.11 x64 on Windows. From this folder, run these commands once. The desktop interface requires Tk. The CLI works without it.
 
@@ -25,6 +29,8 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\Start.cmd
 ```
+
+To build your own Windows ZIP in this environment, install `pyinstaller==6.22.3` and run `python build_windows.py` with the virtual environment active. The bundled app runs `--self-test` on all four presets before archiving.
 
 ## Command line · 命令行
 
