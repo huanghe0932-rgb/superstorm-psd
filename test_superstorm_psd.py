@@ -1,15 +1,19 @@
+import codecs
+import csv
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import photoshopapi as ps
 from PIL import Image
 from psd_tools import PSDImage
 
-from superstorm_psd import batch, build, inspect_psd
+from superstorm_psd import batch, build, inspect_psd, scan_fonts, write_font_csv
 
 
 class ExportTests(unittest.TestCase):
@@ -128,6 +132,76 @@ class ExportTests(unittest.TestCase):
         result = subprocess.run([sys.executable,"-B",cli,"build",self.scene,self.out,
                                  "--set","label=Two rows"],capture_output=True,check=True)
         self.assertEqual(json.loads(result.stdout)["layers"][2]["text"], "Two rows")
+
+    def test_fonts_cli_and_csv(self):
+        build(self.scene, self.out, {"label":"=1+1"})
+        original = self.out.read_bytes()
+        csv_path = self.root / "report.csv"
+        cli = Path(__file__).with_name("superstorm_psd.py")
+        result = subprocess.run([sys.executable, "-B", cli, "fonts", self.out, self.root,
+                                 "-o", csv_path], capture_output=True, check=True)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["files"], 1)
+        self.assertEqual(report["fonts"], ["ArialMT"])
+        self.assertEqual(report["warnings"], [])
+        self.assertEqual(report["rows"], [{"file":self.out.name, "layer":"标题",
+                                           "text":"=1+1", "font":"ArialMT"}])
+        before = csv_path.read_bytes()
+        self.assertTrue(before.startswith(codecs.BOM_UTF8))
+        with csv_path.open(encoding="utf-8-sig", newline="") as stream:
+            self.assertEqual(next(csv.DictReader(stream))["示例文案"], "'=1+1")
+        with self.assertRaises(FileExistsError):
+            write_font_csv(report, csv_path)
+        with self.assertRaises(ValueError):
+            write_font_csv(report, self.out)
+        self.assertEqual(csv_path.read_bytes(), before)
+        self.assertEqual(self.out.read_bytes(), original)
+
+    def test_font_scan_private_names_and_warnings(self):
+        with self.assertRaises(ValueError):
+            scan_fonts(self.root)
+        build(self.scene, self.out)
+        folder = self.root / "private_subdirectory"
+        folder.mkdir()
+        (folder / self.out.name).write_bytes(b"bad file")
+        PSDImage.new("RGB", (10, 10)).save(folder / "empty.PSD")
+        report = scan_fonts(self.root)
+        self.assertEqual(report["files"], 3)
+        self.assertEqual(report["fonts"], ["ArialMT"])
+        self.assertEqual(len(report["warnings"]), 2)
+        self.assertIn("out (2).psd", report["warnings"][1])
+        self.assertNotIn(folder.name, json.dumps(report))
+        self.assertNotIn(self.root.name, json.dumps(report))
+
+    def test_group_mixed_styles_and_smart_object(self):
+        # Minimal decoded Photoshop records, including a surrogate pair and an unused font.
+        doc = SimpleNamespace()
+        group = SimpleNamespace(name="Group", parent=doc)
+        obj = SimpleNamespace(name="Object", kind="smartobject", parent=doc)
+        layer = SimpleNamespace(name="Heading", kind="type", parent=group,
+            resource_dict={"FontSet":[{"Name":SimpleNamespace(value=f)}
+                                      for f in ["One","Two","AdobeInvisFont","Unused"]]},
+            engine_dict={"Editor":{"Text":SimpleNamespace(value="A😀文字  B\r")},
+                         "StyleRun":{"RunLengthArray":[3,2,2,1,1],
+                                     "RunArray":[{"StyleSheet":{"StyleSheetData":{"Font":i}}}
+                                                 for i in [0,1,3,2,2]]}})
+        broken = SimpleNamespace(name="Broken", kind="type", parent=doc, engine_dict={})
+        doc.descendants = lambda: iter([layer, obj, broken])
+        self.out.touch()
+        with patch("psd_fonts.PSDImage.open", return_value=doc):
+            report = scan_fonts(self.out)
+        self.assertEqual(report["fonts"], ["One","Two"])
+        self.assertEqual([row["text"] for row in report["rows"]], ["A😀","文字"])
+        self.assertEqual(report["rows"][0]["layer"], "Group / Heading")
+        self.assertEqual(len(report["warnings"]), 3)
+
+    def test_csv_sanitizes_every_column(self):
+        path = self.root / "test.csv"
+        write_font_csv({"rows":[{"file":" +abc", "layer":"@x", "text":"\t=1", "font":"-1"}],
+                        "warnings":["\u200b=1"]}, path)
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            _, row, warning = csv.reader(stream)
+        self.assertTrue(all(value.startswith("'") for value in row[:4] + warning[-1:]))
 
 
 if __name__ == "__main__":

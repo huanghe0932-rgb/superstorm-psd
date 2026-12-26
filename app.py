@@ -1,12 +1,14 @@
 """Local template editor and layer inspector for Superstorm PSD."""
 import json
+from queue import Queue
 import sys
 import tempfile
+from threading import Thread
 from pathlib import Path
 import tkinter as tk
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, scrolledtext
 from PIL import Image, ImageTk
-from superstorm_psd import __version__, build, inspect_psd
+from superstorm_psd import __version__, build, inspect_psd, scan_fonts, write_font_csv
 
 PAPER, INK, ACCENT = "#f5f5ef", "#17293c", "#045abb"
 FONT = "Microsoft YaHei UI"
@@ -30,6 +32,7 @@ class Studio:
         tk.Label(head, text="Superstorm   /   PSD", font=(FONT, 16, "bold"),
                  fg="white", bg=INK).pack(side="left")
         self.button(head, "Inspect PSD   检查图层", self.inspect, INK).pack(side="right")
+        self.button(head, "Fonts   字体清单", self.fonts, ACCENT).pack(side="right", padx=6)
         panel = tk.Frame(root, padx=20, pady=18, bg=PAPER)
         panel.grid(row=1, column=0, sticky="nsew")
         self.button(panel, "Open template   选择模板", self.choose, INK).pack(fill="x")
@@ -122,6 +125,9 @@ class Studio:
         except Exception as e:
             messagebox.showerror("Export",str(e))
 
+    def fonts(self):
+        FontWindow(self.root)
+
     def inspect(self):
         path=filedialog.askopenfilename(filetypes=[("PSD","*.psd")])
         if not path:
@@ -140,6 +146,105 @@ class Studio:
             messagebox.showerror("Inspect",str(e))
 
 
+class FontWindow:
+    def __init__(self, root):
+        self.dialog = tk.Toplevel(root, bg=PAPER, padx=18, pady=16)
+        self.dialog.title("Fonts   字体清单")
+        self.dialog.transient(root)
+        self.dialog.grab_set()
+        bar = tk.Frame(self.dialog, bg=PAPER)
+        bar.pack(fill="x")
+        self.files = Studio.button(bar, "选择 PSD（多选）", self.choose_files, INK)
+        self.folder = Studio.button(bar, "选择文件夹", self.choose_folder, INK)
+        self.copy = Studio.button(bar, "复制字体名称", self.copy_names, ACCENT)
+        self.save = Studio.button(bar, "导出 CSV", self.export_csv, ACCENT)
+        for button in (self.files, self.folder, self.copy, self.save):
+            button.pack(side="left", padx=(0, 5))
+        self.summary = tk.StringVar(value="本机只读扫描，包含子文件夹。仅识别可编辑文字，不检查本机缺字。")
+        tk.Label(self.dialog, textvariable=self.summary, font=(FONT, 10), fg=INK,
+                 bg=PAPER, anchor="w").pack(fill="x", pady=10)
+        self.box = scrolledtext.ScrolledText(self.dialog, width=74, height=20, wrap="word",
+                                            font=(FONT, 10), padx=12, pady=10, relief="flat")
+        self.box.pack(fill="both", expand=True)
+        self.display(None)
+
+    def choose_files(self):
+        paths = filedialog.askopenfilenames(parent=self.dialog, filetypes=[("PSD", "*.psd")])
+        if paths:
+            self.start(paths)
+
+    def choose_folder(self):
+        path = filedialog.askdirectory(parent=self.dialog, mustexist=True)
+        if path:
+            self.start([path])
+
+    def start(self, paths):
+        self.display(None)
+        self.files.configure(state="disabled")
+        self.folder.configure(state="disabled")
+        self.summary.set("正在扫描文字图层…   Reading text layers…")
+        result = Queue()
+
+        def work():
+            try:
+                result.put(scan_fonts(paths))
+            except ValueError as exc:
+                result.put(str(exc))
+            except Exception as exc:
+                result.put(f"无法完成扫描 ({type(exc).__name__})")
+
+        def poll():
+            if result.empty():
+                self.dialog.after(80, poll)
+                return
+            self.files.configure(state="normal")
+            self.folder.configure(state="normal")
+            report = result.get()
+            if isinstance(report, str):
+                self.summary.set(report)
+            else:
+                self.display(report)
+
+        Thread(target=work, daemon=True).start()
+        self.dialog.after(80, poll)
+
+    def display(self, report):
+        self.report = report
+        self.copy.configure(state="normal" if report and report["fonts"] else "disabled")
+        self.save.configure(state="normal" if report else "disabled")
+        self.box.configure(state="normal")
+        self.box.delete("1.0", "end")
+        if report:
+            self.summary.set(f"{report['files']} 个文件   ·   {len(report['fonts'])} 种字体   ·   "
+                             f"{len(report['rows'])} 个文字段   ·   {len(report['warnings'])} 条提示")
+            self.box.insert("end", "\n".join(report["fonts"]) or "未识别到字体")
+            if report["warnings"]:
+                self.box.insert("end", "\n\n请复核\n" + "\n".join(report["warnings"]))
+            if report["rows"]:
+                self.box.insert("end", "\n\n文件名   /   图层   /   字体   /   示例文案\n")
+                for row in report["rows"]:
+                    self.box.insert("end", "   ·   ".join(
+                        row[key] for key in ("file", "layer", "font", "text")) + "\n")
+            self.box.yview_moveto(0)
+        self.box.configure(state="disabled")
+
+    def copy_names(self):
+        self.dialog.clipboard_clear()
+        self.dialog.clipboard_append("\n".join(self.report["fonts"]))
+        self.summary.set(f"已复制 {len(self.report['fonts'])} 种字体的 PostScript 名称")
+
+    def export_csv(self):
+        path = filedialog.asksaveasfilename(parent=self.dialog, initialfile="字体清单.csv",
+                                           defaultextension=".csv", filetypes=[("CSV", "*.csv")],
+                                           confirmoverwrite=False)
+        if path:
+            try:
+                write_font_csv(self.report, path)
+                self.summary.set(f"已保存   ·   {Path(path).name}")
+            except (ValueError, OSError) as exc:
+                messagebox.showerror("CSV", str(exc), parent=self.dialog)
+
+
 def self_test(root):
     root.withdraw()
     messagebox.showerror = lambda *a, **kw: sys.exit(1)
@@ -152,6 +257,13 @@ def self_test(root):
             result = build(path, Path(tmp)/(name+".psd"), {"title":"TEST"})
             if not any(layer["kind"] == "type" for layer in result["layers"]):
                 return 1
+        report = scan_fonts([tmp])
+        if report["warnings"] or not report["fonts"] or report["files"] != len(PRESETS):
+            return 1
+        if {r["file"] for r in report["rows"] if r["text"] == "TEST"} != {
+                name + ".psd" for name in PRESETS}:
+            return 1
+        write_font_csv(report, Path(tmp)/"fonts.csv")
     return 0
 
 

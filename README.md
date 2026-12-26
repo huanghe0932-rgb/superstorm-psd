@@ -2,7 +2,7 @@
 
 [**看三款模板预览，直接下载 PSD →**](https://huanghe0932-rgb.github.io/superstorm-psd/) · [Open the free PSD gallery](https://huanghe0932-rgb.github.io/superstorm-psd/)
 
-[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.2.0/Superstorm-PSD-0.2.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.2.0/Superstorm-PSD-Templates-0.2.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
+[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-0.3.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
 
 **可编辑文字 PSD 生成器**　下载 Windows 版并完整解压，打开 **Superstorm-PSD.exe**，选一款模板，改标题，导出 PSD 和 PNG。已有 Photoshop 的用户也可直接下载模板包，在文字图层上改字。[查看新模板](templates/)
 
@@ -19,6 +19,14 @@ Build layered PSDs locally from a JSON layout. Change a title, swap a photo or e
 **Try a real edit.** Open the sample PSD, select the Title layer, type WAVE, save a copy and reopen it. This worked in Photoshop 2024 on Windows with Arial installed. The sample has 12 layers, including five native type layers. [Tell us how it opens in your editor](https://github.com/huanghe0932-rgb/superstorm-psd/issues/new?template=bug.md).
 
 下载上面的 PSD 示例，选中 Title 文字层，把 TIDE 改成 WAVE，另存副本再打开。已在 Windows 的 Photoshop 2024 中实测。两张图共用一份模板，只改标题和期号。
+
+## PSD 字体清单 · PSD font inventory
+
+交接设计稿前，打开 Windows 版的「字体清单」，多选 PSD 或选择一个文件夹。扫描会遍历子目录和图层组。可以复制去重后的字体名，也可以导出文件名、图层路径、文字片段、PostScript 字体名和提示。[下载三款模板的示例 CSV](https://huanghe0932-rgb.github.io/superstorm-psd/fonts.csv)
+
+清单包含图层里的实际文案，分享前请检查。工具只读源文件，跳过智能对象内部内容。请查看提示并另外核对本机字体和商用授权。
+
+Choose **Fonts** to inspect existing PSDs locally. Copy unique PostScript names or export a UTF-8 CSV with one row per resolved text style run. Check the warnings for smart objects or unreadable text. The report includes document text. Font installation and license checks are separate.
 
 ## Run from source · 源码版首次导出
 
@@ -45,6 +53,8 @@ $python = ".\.venv\Scripts\python.exe"
 & $python superstorm_psd.py batch demo/print.json demo/editions.json out/harbor
 & $python superstorm_psd.py build examples/card.json out/card.psd --set "title=Ink Studio"
 & $python superstorm_psd.py inspect out/card.psd
+& $python superstorm_psd.py fonts out/card.psd
+& $python superstorm_psd.py fonts out -o fonts.csv
 & $python superstorm_psd.py batch examples/card.json examples/jobs.json out/series
 & $python -m unittest -v test_superstorm_psd
 ```
@@ -89,6 +99,6 @@ print(inspect_psd("out/studio.psd")["layers"])
 
 The exporter uses PhotoshopAPI to write type descriptors, Pillow and NumPy for pixels, and psd-tools to add text preview channels and verify dimensions, layer order, names, types and text. The inspector lists top-level layers. This version builds new documents and supports a flat stack of text and pixel layers. The source code uses the [MIT license](LICENSE). Supply your own licensed fonts and images.
 
-程序会回读新文件，核对画布、图层顺序、名称、类型和文字。当前版本生成新文档，检查已有 PSD 时只列顶层图层。字体和图片由使用者自行准备。
+程序会回读新文件，核对画布、图层顺序、名称、类型和文字。`inspect` 列出顶层图层，`fonts` 会深入图层组读取文字样式。字体和图片由使用者自行准备。
 
 For timed bilingual text, see [Superstorm Subtitle](https://github.com/huanghe0932-rgb/superstorm-subtitle). Both projects were developed with Codex assistance.

@@ -18,7 +18,9 @@ from psd_tools import PSDImage
 from psd_tools.constants import ChannelID, Compression, Tag
 from psd_tools.psd.layer_and_mask import ChannelData, ChannelInfo
 
-__version__ = "0.2.0"
+from psd_fonts import scan_fonts, write_font_csv
+
+__version__ = "0.3.0"
 VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z_0-9]*)\}")
 MAX_PIXELS = 18_000_000
 
@@ -300,6 +302,9 @@ def main():
     create.add_argument("output")
     create.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     sub.add_parser("inspect").add_argument("path")
+    fonts = sub.add_parser("fonts", help="List PSD type runs and fonts without opening Photoshop")
+    fonts.add_argument("inputs", nargs="+", help="PSD files and/or folders, including subfolders")
+    fonts.add_argument("-o", "--output", help="Also save a new UTF-8 CSV (no overwrite)")
     many = sub.add_parser("batch")
     for field in ("manifest", "jobs", "outdir"):
         many.add_argument(field)
@@ -309,6 +314,10 @@ def main():
             info = build(args.manifest, args.output, dict(v.split("=", 1) for v in args.set))
         elif args.command == "inspect":
             info = inspect_psd(args.path)
+        elif args.command == "fonts":
+            info = scan_fonts(args.inputs)
+            if args.output:
+                write_font_csv(info, args.output)
         else:
             info = batch(args.manifest, args.jobs, args.outdir)
     except (OSError, RuntimeError, ValueError) as exc:
