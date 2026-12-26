@@ -1,5 +1,7 @@
 # Superstorm PSD
 
+[**看三款模板预览，直接下载 PSD →**](https://huanghe0932-rgb.github.io/superstorm-psd/) · [Open the free PSD gallery](https://huanghe0932-rgb.github.io/superstorm-psd/)
+
 [**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.2.0/Superstorm-PSD-0.2.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.2.0/Superstorm-PSD-Templates-0.2.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
 
 **可编辑文字 PSD 生成器**　下载 Windows 版并完整解压，打开 **Superstorm-PSD.exe**，选一款模板，改标题，导出 PSD 和 PNG。已有 Photoshop 的用户也可直接下载模板包，在文字图层上改字。[查看新模板](templates/)
