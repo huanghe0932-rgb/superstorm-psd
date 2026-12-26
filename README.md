@@ -1,6 +1,14 @@
-# Superstorm PSD
+# Superstorm PSD · 可编辑文字的 PSD 生成器与字体清单
 
-[**看三款模板预览，直接下载 PSD →**](https://huanghe0932-rgb.github.io/superstorm-psd/) · [Open the free PSD gallery](https://huanghe0932-rgb.github.io/superstorm-psd/)
+[**直接下载花市海报 PSD · 1.45 MB**](https://huanghe0932-rgb.github.io/superstorm-psd/bloom.psd) · [三款模板预览 / Gallery](https://huanghe0932-rgb.github.io/superstorm-psd/) · [查看字体清单 CSV](https://huanghe0932-rgb.github.io/superstorm-psd/fonts.csv)
+
+<a href="https://huanghe0932-rgb.github.io/superstorm-psd/bloom.psd"><img src="docs/bloom.png" width="196" align="right" alt="Bloom 花市海报，点击下载可编辑 PSD"></a>
+
+**试着把花市改到下周。** 打开 Bloom，双击 `Date` 图层的 T 图标，把 `04 / 18` 改成 `04 / 25`。标题、地点和时间各有自己的文字层，可以单独改。海报共 12 层，其中 7 层是可编辑文字。
+
+**Try the sample.** [Download Bloom](https://huanghe0932-rgb.github.io/superstorm-psd/bloom.psd) and edit the Date layer. To generate your own variants, use the [JSON layout](templates/bloom.json). The PSD keeps seven editable text layers. Fonts are not bundled.
+
+<br clear="right">
 
 [**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-0.3.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
 
@@ -16,9 +24,9 @@ Build layered PSDs locally from a JSON layout. Change a title, swap a photo or e
 | --- | --- |
 | ![TIDE, the first edition](demo/tide.png) | ![ECHO, the second edition](demo/echo.png) |
 
-**Try a real edit.** Open the sample PSD, select the Title layer, type WAVE, save a copy and reopen it. This worked in Photoshop 2024 on Windows with Arial installed. The sample has 12 layers, including five native type layers. [Tell us how it opens in your editor](https://github.com/huanghe0932-rgb/superstorm-psd/issues/new?template=bug.md).
+**Try a second edit.** Open [TIDE](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd), select the Title layer, type WAVE, save a copy and reopen it. This worked in Photoshop 2024 on Windows with Arial installed. TIDE has 12 layers, including five native type layers. [Tell us how it opens in your editor](https://github.com/huanghe0932-rgb/superstorm-psd/issues/new?template=bug.md).
 
-下载上面的 PSD 示例，选中 Title 文字层，把 TIDE 改成 WAVE，另存副本再打开。已在 Windows 的 Photoshop 2024 中实测。两张图共用一份模板，只改标题和期号。
+下载 [TIDE 示例](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd)，选中 Title 文字层，把 TIDE 改成 WAVE，另存副本再打开。已在 Windows 的 Photoshop 2024 中实测。两张图共用一份模板，只改标题和期号。
 
 ## PSD 字体清单 · PSD font inventory
 

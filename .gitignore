@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *.psd
+!docs/bloom.psd
 .env
 .DS_Store
 Thumbs.db
