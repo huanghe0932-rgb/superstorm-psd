@@ -1,4 +1,49 @@
-# Superstorm PSD · 可编辑文字的 PSD 生成器与字体清单
+# Superstorm PSD · AI 图片拆层与可编辑 PSD
+
+[**下载 Windows 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip)　[**在线逐层查看**](https://huanghe0932-rgb.github.io/superstorm-psd/#split)　[**下载四层示例 PSD**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd)　[原图 PNG](docs/split-input.png)
+
+**一张 AI 生成的台灯海报，能不能单独改标题、挪台灯？** 下面左图只有一张 PNG。用本工具拆出背景、台灯和两行原生文字后，在 Photoshop 2024 里将 LUMA 改为 NOVA，将“柔光台灯”改为“暖光台灯”，把台灯向右移动 72 像素，另存并重新打开。
+
+| 原图 · Flat PNG | 隐藏主体和文字 · Background | 改字并移动台灯 · Edited in Photoshop |
+| --- | --- | --- |
+| ![原图 LUMA](docs/split-input.png) | ![估算背景](docs/split-bg.png) | ![改后 NOVA](docs/split-after.png) |
+
+**Turn a PNG, JPEG or WebP into an editable Photoshop document.** Open **Split** to review local OCR, inspect the cutout and background, then export a new PSD and PNG. The example above started as one AI-generated image. Windows OCR and U²-NetP recovered two editable type layers and one movable lamp over a reconstructed background. All four layers survived a Photoshop 2024 edit and reopen test.
+
+## 从一张图开始 · Image to PSD
+
+1. 解压整个 Windows x64 压缩包，运行 `Superstorm-PSD.exe`，点击 **图片拆层**。要使用 AI 主体分离，先点 **获取 AI 模型**，确认一次约 4.6 MB 的下载。已有模型可点 **选择本地**。
+2. 点击 **试用示例** 或 **打开图片**。查看主体、背景和 OCR 结果。获取模型或改变设置后点 **重新分析**。在输入框里改错字，清空某行可让它保留为像素。
+3. 点击 **导出分层 PSD + PNG**，选一个新文件名。在 Photoshop 里双击 T 图标继续改字。导出不需要安装 Photoshop，已有的 PSD 和 PNG 不会被覆盖。
+
+识别和导出都在本机进行。模型不会随图片自动下载。文字识别优先用 Windows 的本地语言包，识别简体中文请安装中文 OCR。没有可用的文字引擎时会保留像素文字。无模型可处理简单底色和透明图。
+
+**处理边界**　适合文字清晰、主体突出的海报和商品图。相邻或遮挡物可能合并为一层，主体是可移动的像素图层。遮挡区域由周围颜色估算，发丝、阴影、复杂纹理和透明材质需要检查。初始文字预览使用源图字形，改字时按近似字体重新排版。复杂、倾斜或低对比度文字可能漏识别。最多处理 40 行、12 个主体和 1800 万像素，不保证复原设计源文件。
+
+### Local processing and model setup
+
+Use the [source setup](#run-from-source--源码版首次导出) below or the unsigned Windows ZIP. Processing is local. The example uses a separate, optional [U²-NetP](https://github.com/xuebinqin/U-2-Net) model. The button or explicit install command retrieves the [rembg ONNX release](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx). No model weights or fonts are bundled. Only the pinned file is accepted (SHA-256 `309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8`). For offline setup put it beside the executable in `models/u2netp.onnx` or in `~/.u2net/u2netp.onnx`.
+
+```sh
+# Optional, explicitly downloads just the model
+python superstorm_psd.py install-model
+python superstorm_psd.py split docs/split-input.png out/lamp.psd
+python superstorm_psd.py split docs/split-input.png out/revised.psd --set "1=NOVA"
+python superstorm_psd.py inspect out/revised.psd
+```
+
+Use `--flat` for simple artwork without model inference, `--model PATH` for a local copy, or `--no-ocr` to skip OCR. The fallback OCR engine is Tesseract on PATH with installed language data. Use `--language en` or `--language zh` to select one language. With no OCR, a horizontal text box can be supplied via `--regions boxes.json` in upright source pixels. For example, these are the two boxes recognized on the bundled poster.
+
+```json
+[
+  {"text":"LUMA","x":160,"y":96,"width":808,"height":192},
+  {"text":"柔光台灯","x":359,"y":338,"width":410,"height":84}
+]
+```
+
+Check the reported method and warnings. The model detects salient subjects. Touching objects may stay together. Fills are estimates, and type uses a substitute font on edit. Low contrast or rotated lettering may remain raster. Use a still image up to 128 MiB and 18 MP, 16–8192 pixels per side. The LUMA lamp is a synthetic demonstration created with OpenAI image generation. The before/after example uses the actual exported layers.
+
+## 模板与批量生成 · Templates and batch export
 
 [**直接下载花市海报 PSD · 1.45 MB**](https://huanghe0932-rgb.github.io/superstorm-psd/bloom.psd) · [三款模板预览 / Gallery](https://huanghe0932-rgb.github.io/superstorm-psd/) · [查看字体清单 CSV](https://huanghe0932-rgb.github.io/superstorm-psd/fonts.csv)
 
@@ -10,7 +55,7 @@
 
 <br clear="right">
 
-[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-0.3.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
+[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
 
 **可编辑文字 PSD 生成器**　下载 Windows 版并完整解压，打开 **Superstorm-PSD.exe**，选一款模板，改标题，导出 PSD 和 PNG。已有 Photoshop 的用户也可直接下载模板包，在文字图层上改字。[查看新模板](templates/)
 

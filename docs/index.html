@@ -1,62 +1,321 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PSD 字体清单与免费分层模板下载 · Superstorm PSD</title>
-<meta name="description" content="在 Windows 本地批量查看 PSD 用了哪些字体，导出图层、文字和字体名 CSV。下载唱片封面、花市海报和饮品横幅三套免费分层模板，批量生成 PSD 和 PNG。">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 图片拆层，导出可编辑 PSD · Superstorm PSD</title>
+<meta name="description" content="用 Superstorm PSD 将 AI 图片、PNG、JPG 或 WebP 拆成背景、主体与可编辑文字层。在本机运行，免费试用真实分层 PSD、海报模板和字体清单。">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
 <link rel="canonical" href="https://huanghe0932-rgb.github.io/superstorm-psd/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huanghe0932-rgb.github.io/superstorm-psd/">
-<meta property="og:title" content="Superstorm PSD · 批量提取字体清单，下载分层模板">
-<meta property="og:description" content="选多个 PSD 或整个文件夹，查出哪些图层用了哪些字体。下载三套免费模板和真实字体清单。">
-<meta property="og:image" content="https://huanghe0932-rgb.github.io/superstorm-psd/preview.png">
+<meta property="og:title" content="Superstorm PSD · AI 图片拆层，导出可编辑 PSD">
+<meta property="og:description" content="一张台灯海报，拆出背景、主体和两行文字。点开图层看效果，下载 PSD 自己改。">
+<meta property="og:image" content="https://huanghe0932-rgb.github.io/superstorm-psd/split-cover.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="三款分层模板的预览，分别为 Orbit、Bloom 和 Citrus。">
+<meta property="og:image:alt" content="LUMA 台灯海报拆层，修改中英文标题并移动主体。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Superstorm PSD · 批量提取字体清单，下载分层模板">
-<meta name="twitter:description" content="选多个 PSD 或整个文件夹，查出哪些图层用了哪些字体。下载三套免费模板和真实字体清单。">
-<meta name="twitter:image" content="https://huanghe0932-rgb.github.io/superstorm-psd/preview.png">
-<meta name="twitter:image:alt" content="三款分层模板的预览，分别为 Orbit、Bloom 和 Citrus。">
+<meta name="twitter:title" content="Superstorm PSD · AI 图片拆层，导出可编辑 PSD">
+<meta name="twitter:description" content="一张台灯海报，拆出背景、主体和两行文字。点开图层看效果，下载 PSD 自己改。">
+<meta name="twitter:image" content="https://huanghe0932-rgb.github.io/superstorm-psd/split-cover.png">
+<meta name="twitter:image:alt" content="LUMA 台灯海报拆层，修改中英文标题并移动主体。">
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:0 5vw;max-width:1510px;color:#1b2033;background:#fbfaf6;font:16px/1.65 Arial,"Microsoft YaHei",sans-serif}
-a{color:inherit;text-underline-offset:.23em}a:hover{color:#234fc9}a:focus-visible{outline:3px solid #4564ff;outline-offset:4px}
-nav,footer,.intro,.actions,figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-nav,footer{padding:22px 0;border-bottom:1px solid #bec2cb;font-size:15px}nav strong{font-size:21px;letter-spacing:-.8px}
-nav i{background:#2e43cb;box-shadow:-4px 4px 0 #fbfaf6,-6px 6px 0 #2e43cb;display:inline-block;width:18px;height:18px;margin:0 13px 3px 6px}
-.intro{padding:clamp(28px,5vw,70px) 0 38px;align-items:flex-end}.intro small{color:#344bc2;font:600 12px monospace;letter-spacing:.11em}
-h1{font-size:clamp(32px,4.2vw,62px);line-height:1.2;letter-spacing:-.048em;margin:12px 0 14px}
-p{margin:0;color:#535766}.actions{gap:10px;justify-content:flex-start}.actions a{font-size:15px;border:1px solid #2c3141;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:bold}
-.actions a:first-child{background:#2f40b6;color:white;border-color:#2f40b6}.actions a:hover{background:#15192c;color:white}
-main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
-figure{margin:0;min-width:0}figure>a{height:clamp(270px,30vw,465px);display:flex;align-items:center;justify-content:center;padding:8%;background:#e7e8ef;border-radius:5px}
-figure:nth-child(2)>a{background:#e0eae0}figure:nth-child(3)>a{background:#f4e8d8}
-img{max-width:100%;max-height:100%;box-shadow:0 11px 15px -8px #17234160}
-figcaption{padding:16px 0 6px;gap:4px}figcaption b{font-size:20px}figure p,figcaption span{font:14px/1.6 Arial,"Microsoft YaHei",sans-serif;color:#5a6074}
-section{margin:42px 0;border-top:1px solid #bec2cb;display:grid;gap:24px;grid-template-columns:1fr 1fr}
-h2{margin:24px 0 8px;font-size:21px}footer{border-top:1px solid #bec2cb;border-bottom:0;gap:10px}
-#fonts{padding:clamp(18px,3vw,34px);background:#e9edfc;border-radius:6px;border:0;grid-template-columns:1.1fr 1fr;align-items:center}
-#fonts h2{margin-top:0}#fonts a,.intro p a{color:#273aa3;font-weight:600}#fonts p+p{margin-top:8px}
-@media(max-width:780px){#fonts{grid-template-columns:1fr;gap:12px}}
-@media(max-width:780px){main,section{grid-template-columns:1fr}section{gap:0}.intro{padding-bottom:25px}figure>a{height:82vw;max-height:450px}figure:nth-child(3)>a{height:61vw}.actions a{font-size:14px;padding:10px 12px}nav strong{font-size:18px}body{font-size:15px}.actions{margin-top:5px}}
-</style></head>
+:root{--paper:#faf9f6;--ink:#201f1d;--muted:#64625e;--line:#dcdad4;--red:#bd2a18;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 clamp(18px,5vw,80px);max-width:1480px;background:var(--paper);color:var(--ink);font:16px/1.7 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-underline-offset:.22em}
+button{border:0;background:none;padding:0}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:3px solid #1473c8;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}
+p{color:#595752}
+svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+nav,footer,.brand,.menu,.actions,.section-head,figcaption,.bar,.modes,.layer-head,.row,.cta{display:flex;align-items:center}
+nav,footer,.section-head,figcaption,.bar,.layer-head{justify-content:space-between}
+nav{height:78px;border-bottom:1px solid var(--line)}
+nav a,footer a,.cta{text-decoration:none}
+.brand{font:bold 22px/1 Arial,sans-serif;letter-spacing:-.9px;gap:11px}
+.brand svg{width:31px;height:31px;stroke:none}
+.menu{gap:clamp(18px,3vw,40px);font-size:14px;font-weight:600}
+.menu a:last-child{border-left:1px solid var(--line);padding-left:24px}
+.hero{display:grid;grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);gap:clamp(28px,4vw,65px);align-items:center;padding:clamp(40px,5vw,78px) 0}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--red);font:600 12px/1.5 var(--mono);letter-spacing:.11em}
+.kicker:before{content:"";width:24px;height:2px;background:currentColor}
+h1{font-size:clamp(39px,4.4vw,66px);line-height:1.2;letter-spacing:-.054em;margin:22px 0}
+h1 span{color:var(--red);letter-spacing:-.04em}
+.lead{font-size:clamp(16px,1.25vw,19px);max-width:27em;line-height:1.86}
+.actions{gap:10px;margin:30px 0 14px;flex-wrap:wrap}
+.cta{border:1px solid #c5c2bc;border-radius:8px;justify-content:center;gap:8px;padding:13px 18px;font-weight:bold;font-size:15px;background:#fff;white-space:nowrap}
+.cta:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+.primary{color:white;background:var(--ink);border-color:var(--ink)}
+.primary:hover{background:var(--red);border-color:var(--red);color:white}
+.meta{font-size:13px;color:var(--muted)}
+.workspace{min-width:0;overflow:hidden;border:1px solid #d7d4ce;border-radius:14px;box-shadow:0 20px 40px -24px #35261f35,0 3px 9px #35261f08;background:#fff}
+.bar{padding:11px 15px;border-bottom:1px solid var(--line);gap:4px}
+.bar strong{display:flex;gap:9px;align-items:center;font:600 14px/1.4 var(--mono)}
+.bar strong svg{color:var(--red)}
+.modes{background:#f1f0ed;border-radius:7px;padding:3px;gap:3px}
+.modes button{font-size:13px;font-weight:600;border-radius:5px;padding:5px 13px;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:white;color:var(--ink);box-shadow:0 1px 4px #20202028}
+.modes button:hover{color:var(--red)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(178px,15vw,224px)}
+.stage{display:grid;place-items:center;padding:clamp(17px,2.1vw,36px);background-color:#e8e7e4;background-image:radial-gradient(#cecdc9 .8px,transparent .9px);background-size:13px 13px}
+.sheet{width:100%;max-width:355px;position:relative;aspect-ratio:1122/1402;box-shadow:0 2px 4px #43373418,0 14px 25px -10px #382a213d;background:repeating-conic-gradient(#d4d2ce 0 25%,#f6f5f2 0 50%) 0/18px 18px}
+.sheet #layers{position:absolute;inset:0}
+.sheet img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.inspector{padding:clamp(10px,1.5vw,20px) 0;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--line);min-width:0}
+.layer-head{margin:0 15px 12px;font-size:14px;font-weight:700}
+.layer-head button{color:var(--muted);font-size:12px;font-weight:400;text-decoration:underline}
+.row{width:100%;gap:10px;padding:14px 15px;border-top:1px solid #eceae6;font:500 14px/1.4 Arial,"Microsoft YaHei",sans-serif}
+.row:last-child{border-bottom:1px solid #eceae6}
+.row:hover{background:#f7f6f3}
+.row[aria-pressed="false"]{color:#76736e}
+.row[aria-pressed="false"] .eye{display:none}
+.row[aria-pressed="true"] .off{display:none}
+.thumb{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:5px;border:1px solid var(--line);font:italic 19px Georgia,serif;background-color:#fbfaf8;background-size:cover;background-position:center}
+.thumb.subject{background-image:url(split-object.png);background-position:50% 90%;background-size:125%}
+.thumb.bg{background-image:url(split-bg.png)}
+.note,.info{margin:0 15px;font-size:13px;line-height:1.7}
+.note{padding-top:14px;color:var(--muted)}
+.info{padding-top:3px}
+.info h3{font-size:15px;margin-bottom:13px}
+.info p+p{padding-top:13px}
+.info a,.link{font-weight:600;color:var(--red)}
+.back{font-size:13px;margin-top:20px;font-weight:bold;text-decoration:underline}
+#start,.gallery,.tips{border-top:1px solid var(--line);padding:42px 0}
+h2{font-size:clamp(24px,2.15vw,32px);line-height:1.35;letter-spacing:-.04em}
+.steps,.samples,.tips,#fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.steps{padding:0;margin:28px 0 0;list-style:none}
+h3{font-size:18px;letter-spacing:-.02em}
+.steps b{font:600 13px var(--mono);color:var(--red);margin-right:12px}
+.steps p,.tips p,#fonts p{font-size:15px;margin-top:8px}
+.steps p{max-width:27em}
+.section-head{gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.section-head p{margin-top:6px;font-size:15px}
+figure>a{height:clamp(250px,29vw,410px);display:flex;align-items:center;justify-content:center;padding:8%;background:#e7e8ef;border-radius:8px}
+figure:nth-child(2)>a{background:#e0eae0}
+figure:nth-child(3)>a{background:#f4e8d8}
+figure img{max-width:100%;max-height:100%;box-shadow:0 11px 15px -8px #17234160}
+figcaption{padding:16px 0 4px;gap:4px}
+figcaption b{font-size:21px}
+figure p,figcaption span{font-size:14px;color:var(--muted)}
+#fonts,.tips{grid-template-columns:1fr 1fr}
+#fonts{padding:clamp(18px,3vw,34px);background:#eeede7;border-radius:10px;margin-bottom:40px}
+#fonts h2,.tips h2{font-size:21px}
+footer{padding:22px 0 32px;border-top:1px solid var(--line);font-size:14px;gap:14px;flex-wrap:wrap}
+@media(max-width:1060px){
+ .cta{padding:12px;font-size:14px}
+ .desk{grid-template-columns:minmax(0,1fr) 158px}
+ .row{padding:12px;gap:8px}
+ .row .thumb{width:26px;height:26px}
+ .stage{padding:17px}
+}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px}
+ .lead{max-width:33em}
+ h1{font-size:clamp(37px,7.2vw,55px);margin:13px 0}
+ .actions{margin:20px 0 10px}
+ .desk{grid-template-columns:minmax(0,1fr) 34%}
+ .inspector{padding:18px 0}
+ .row{padding:14px 16px}
+ .sheet{max-width:315px}
+ .steps,.tips,#fonts{grid-template-columns:1fr}
+ .steps p,.tips p{max-width:none}
+ .samples{gap:14px}
+ #start,.gallery,.tips{padding:30px 0}
+}
+@media(max-width:650px){
+ nav{height:62px}
+ .brand{font-size:18px;gap:7px}
+ .brand svg{width:25px;height:25px}
+ .menu{gap:13px;font-size:13px}
+ .menu a:first-child,.menu a:nth-child(3){display:none}
+ .menu a:last-child{padding-left:12px}
+ .hero{padding:28px 0 34px;gap:23px}
+ .kicker{font-size:11px}
+ .lead{font-size:15px;line-height:1.7}
+ .meta{font-size:12px}
+ .actions{flex-wrap:nowrap;gap:8px}
+ .actions .cta{flex:auto;gap:5px;padding:12px 6px}
+ .bar{padding:9px 10px}
+ .bar strong{gap:5px;font-size:12px}
+ .modes button{padding:6px 10px;font-size:12px}
+ .desk{grid-template-columns:minmax(0,1fr) clamp(115px,36%,165px)}
+ .stage{padding:12px}
+ .inspector{padding:12px 0}
+ .layer-head,.note,.info{margin:0 9px;font-size:12px}
+ .layer-head{margin-bottom:8px}
+ .row{gap:6px;padding:10px 8px;font-size:12px}
+ .row .thumb{width:21px;height:21px;font-size:15px}
+ .row svg{width:16px;height:16px}
+ .note{padding-top:8px;line-height:1.5}
+ .info h3{font-size:13px;margin-bottom:8px}
+ .info p+p{padding-top:9px}
+ .samples{grid-template-columns:1fr;gap:24px}
+ figure>a{height:82vw;max-height:415px}
+ figure:nth-child(3)>a{height:61vw}
+ .section-head .cta{width:100%}
+ .steps{margin-top:20px}
+ footer{font-size:13px}
+}
+@media(max-width:365px){
+ .menu a:nth-child(2),.bar strong svg{display:none}
+ .cta{font-size:13px}
+ .actions svg{display:none}
+ .hero h1{font-size:34px}
+ .modes button{padding:6px 8px}
+ .stage{padding:9px}
+}
+</style>
+</head>
 <body>
-<nav><strong><i></i>Superstorm PSD</strong><a href="https://github.com/huanghe0932-rgb/superstorm-psd">GitHub ↗</a></nav>
-<header class="intro"><div><small>FREE PSD TEMPLATES &nbsp; / &nbsp; 01–03</small>
-<h1>下载分层 PSD，直接改字</h1><p>每款 12 个图层，已用 Photoshop 2024 验证。<a href="#fonts">查看模板用了哪些字体 ↓</a></p></div>
-<div class="actions"><a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip">↓ 三款免费模板</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-0.3.0-windows-x64.zip">Windows 免安装版</a></div></header>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="m3 3 18 18M5 6.7A16 16 0 0 0 2 12s3 7 10 7a9 9 0 0 0 5-1.5m3-2.9a16 16 0 0 0 2-2.6s-3-7-10-7l-2 .3"/></symbol>
+</defs>
+</svg>
+<nav aria-label="主导航">
+<a href="#split" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m1 22 15-8 15 8-15 8z" fill="#201f1d"/><path d="m1 16 15-8 15 8-15 8z" fill="#faf9f6"/><path d="m1 13 15-8 15 8-15 8z" fill="#201f1d"/><path d="m1 9 15-8 15 8-15 8z" fill="#ce321d"/></svg>Superstorm PSD</a>
+<div class="menu"><a href="#start">快速上手</a><a href="#templates">免费模板</a><a href="#fonts">字体清单</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd">GitHub ↗</a></div>
+</nav>
 <main>
-<figure><a href="orbit.png" aria-label="放大查看唱片封面"><img src="orbit.png" alt="光带环绕蓝紫色星球"></a><figcaption><b>Orbit</b><span>唱片封面</span></figcaption><p>1440 × 1440 px &nbsp; · &nbsp; 5 个可编辑文字层</p></figure>
-<figure id="bloom"><a href="bloom.png" aria-label="放大查看花市海报"><img src="bloom.png" alt="奶油色纸面上的红黄粉色花朵"></a><figcaption><b>Bloom</b><span>花市海报</span></figcaption><p>1080 × 1350 px &nbsp; · &nbsp; 7 个可编辑文字层</p><p><a href="bloom.psd" download="bloom.psd" style="color:#273aa3;font-weight:600">↓ 单独下载这张 PSD · 1.45 MB</a></p></figure>
-<figure><a href="citrus.png" aria-label="放大查看饮品促销横幅"><img src="citrus.png" alt="青柠与橙子的切面插画"></a><figcaption><b>Citrus</b><span>饮品促销横幅</span></figcaption><p>1600 × 900 px &nbsp; · &nbsp; 6 个可编辑文字层</p></figure>
-</main>
+<header class="hero" id="split">
+<div>
+<div class="kicker" lang="en">IMAGE TO PSD &nbsp; / &nbsp; v0.4.0</div>
+<h1>把 AI 图片拆成<br>可编辑的 <span>PSD</span></h1>
+<p class="lead">手里只有一张海报，也能单独改字、挪动主体。Superstorm PSD 在本机分离背景和主体，把识别成功的文字重建为 Photoshop 文字层。</p>
+<div class="actions">
+<a class="cta primary" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip"><svg aria-hidden="true"><use href="#download"/></svg>下载 Windows 版</a>
+<a class="cta" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd"><svg aria-hidden="true"><use href="#download"/></svg>下载示例 PSD</a>
+</div>
+<p class="meta">Windows x64 免安装 &nbsp; · &nbsp; MIT 开源 &nbsp; · &nbsp; 图片不上传</p>
+</div>
+<div class="workspace" id="demo" role="region" aria-label="LUMA 四层 PSD 交互示例">
+<div class="bar">
+<strong><svg aria-hidden="true"><use href="#stack"/></svg>LUMA.psd</strong>
+<div class="modes" role="group" aria-label="对比视图">
+<button data-mode="original" aria-pressed="false">原图</button>
+<button data-mode="layers" aria-pressed="true">拆层</button>
+<button data-mode="after" aria-pressed="false">修改后</button>
+</div>
+</div>
+<div class="desk">
+<div class="stage">
+<div class="sheet" role="img" aria-label="红色台灯海报，标题 LUMA 和柔光台灯">
+<img id="original" src="split-input.png" alt="红色台灯海报原图" hidden>
+<div id="layers">
+<img id="bg" src="split-bg.png" alt="浅色背景">
+<img id="object" src="split-object.png" alt="红色台灯主体">
+<img id="title" src="split-title.png" alt="LUMA">
+<img id="zh" src="split-zh.png" alt="柔光台灯">
+</div>
+<img id="after" src="split-after.png" alt="在 Photoshop 中改为 NOVA 和暖光台灯，主体右移 72 像素" hidden>
+</div>
+</div>
+<aside class="inspector" id="inspector-layers" aria-label="图层面板">
+<div>
+<div class="layer-head"><span>图层 · 4</span><button id="reset">还原</button></div>
+<div role="group" aria-label="图层可见性">
+<button class="row" data-layer="zh" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb" aria-hidden="true">T</span>柔光台灯</button>
+<button class="row" data-layer="title" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb" aria-hidden="true">T</span>LUMA</button>
+<button class="row" data-layer="object" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb subject" aria-hidden="true"></span>台灯主体</button>
+<button class="row" data-layer="bg" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb bg" aria-hidden="true"></span>背景</button>
+</div>
+</div>
+<p class="note">点眼睛隐藏图层。选「修改后」看改字和移动效果。</p>
+</aside>
+<aside class="inspector" id="inspector-original" aria-label="原图信息" hidden>
+<div class="info">
+<h3>一张平面图</h3>
+<p>PNG<br>1122 × 1402 px</p>
+<p>用同一张图在本机试一次图片拆层。</p>
+<p><a download="LUMA.png" href="split-input.png">下载原图 ↓</a></p>
+</div>
+<button class="back">查看图层 →</button>
+</aside>
+<aside class="inspector" id="inspector-after" aria-label="编辑记录" hidden>
+<div class="info">
+<h3>Photoshop 改稿</h3>
+<p>英文标题<br><b>LUMA → NOVA</b></p>
+<p>中文改为<br><b>暖光台灯</b></p>
+<p>台灯主体<br><b>向右移动 72 px</b></p>
+</div>
+<button class="back">返回图层 ↩</button>
+</aside>
+</div>
+</div>
+</header>
+<section id="start">
+<h2>从一张图到分层文件</h2>
+<ol class="steps">
+<li><h3><b>01</b>打开图片</h3><p>解压后运行 Superstorm-PSD.exe，点「图片拆层」。打开 PNG、JPG、WebP，或用<a href="split-input.png" download="LUMA.png" class="link">这张台灯海报</a>试试。</p></li>
+<li><h3><b>02</b>检查主体和文字</h3><p>纯色背景可直接拆。复杂图片可点「获取 AI 模型」，首次确认后下载 U²-NetP（约 4.6 MB），再点「重新分析」。OCR 需本机安装相应语言包。</p></li>
+<li><h3><b>03</b>导出 PSD 和 PNG</h3><p>逐行改正识别结果，清空某行可保留原字像素。识别结果、字体和被遮挡的背景可能需要调整。主体为可移动的像素图层。</p></li>
+</ol>
+</section>
+<section class="gallery" id="templates">
+<div class="section-head">
+<div><h2>免费分层 PSD 模板</h2><p>每款 12 个图层，已用 Photoshop 2024 验证。<a href="#fonts">查看模板字体 ↓</a></p></div>
+<a class="cta" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip"><svg aria-hidden="true"><use href="#download"/></svg>三款免费模板</a>
+</div>
+<div class="samples">
+<figure><a href="orbit.png" aria-label="放大查看唱片封面"><img loading="lazy" src="orbit.png" alt="光带环绕蓝紫色星球"></a><figcaption><b>Orbit</b><span>唱片封面</span></figcaption><p>1440 × 1440 px &nbsp; · &nbsp; 5 个可编辑文字层</p></figure>
+<figure id="bloom"><a href="bloom.png" aria-label="放大查看花市海报"><img loading="lazy" src="bloom.png" alt="奶油色纸面上的红黄粉色花朵"></a><figcaption><b>Bloom</b><span>花市海报</span></figcaption><p>1080 × 1350 px &nbsp; · &nbsp; 7 个可编辑文字层</p><p><a href="bloom.psd" download="bloom.psd" class="link">↓ 单独下载这张 PSD · 1.45 MB</a></p></figure>
+<figure><a href="citrus.png" aria-label="放大查看饮品促销横幅"><img loading="lazy" src="citrus.png" alt="青柠与橙子的切面插画"></a><figcaption><b>Citrus</b><span>饮品促销横幅</span></figcaption><p>1600 × 900 px &nbsp; · &nbsp; 6 个可编辑文字层</p></figure>
+</div>
+</section>
 <section id="fonts" aria-labelledby="font-title">
 <div><h2 id="font-title">交稿前，一次查清多份 PSD 用了哪些字体</h2>
-<p>在 <a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-0.3.0-windows-x64.zip">Windows 版</a>打开「字体清单」，多选 PSD 或选择文件夹。可复制去重后的字体名，也可导出 CSV，按图层定位具体文字。</p></div>
-<div><p><b>这三款模板有 18 个文字层，共用到 4 种字体。</b><br><a href="fonts.csv" download="Superstorm-fonts.csv">下载示例清单 CSV ↓</a></p>
-<p>文件只在本机读取，清单含原文。扫描会跳过智能对象内部内容。请另外核对字体安装情况和授权。</p></div></section>
-<section><div><h2>只改一张</h2><p>用 Photoshop 打开 <a href="bloom.psd" download="bloom.psd">Bloom 海报</a>。双击 Date 图层的 T 图标，把 04 / 18 改成 04 / 25，另存一份。要改标题就选 Title 层。模板不含字体，输入中文时先选中文字体，再检查字距。</p></div>
-<div><h2>同款做多个版本</h2><p>解压 Windows x64 版，打开 Superstorm-PSD.exe。选择模板，更改字段后导出到新文件名。也可以用 <a href="https://github.com/huanghe0932-rgb/superstorm-psd#command-line--命令行">JSON 批量导出</a> PSD 和 PNG。</p></div></section>
-<footer><a href="https://github.com/huanghe0932-rgb/superstorm-psd/tree/main/templates">模板源文件与用法</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/issues/new?template=bug.md">反馈字体或图层问题</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/tag/v0.3.0">v0.3.0 · MIT</a></footer>
-</body></html>
+<p>在 <a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip">Windows 版</a>打开「字体清单」，多选 PSD 或选择文件夹。可复制去重后的字体名，也可导出 CSV，按图层定位具体文字。</p></div>
+<div><p><b>这三款模板有 18 个文字层，共用到 4 种字体。</b><br><a href="fonts.csv" download="Superstorm-fonts.csv" class="link">下载示例清单 CSV ↓</a></p>
+<p>文件只在本机读取，清单含原文。扫描会跳过智能对象内部内容。请另外核对字体安装情况和授权。</p></div>
+</section>
+<section class="tips">
+<div><h2>只改一张</h2><p>用 Photoshop 打开 <a href="bloom.psd" download="bloom.psd">Bloom 海报</a>。双击 Date 图层的 T 图标，把 04 / 18 改成 04 / 25，另存一份。要改标题就选 Title 层。模板不含字体，输入中文时先选中文字体，再检查字距。</p></div>
+<div><h2>同款做多个版本</h2><p>解压 Windows x64 版，打开 Superstorm-PSD.exe。选择模板，更改字段后导出到新文件名。也可以用 <a href="https://github.com/huanghe0932-rgb/superstorm-psd#command-line--命令行">JSON 批量导出</a> PSD 和 PNG。</p></div>
+</section>
+</main>
+<footer><a href="https://github.com/huanghe0932-rgb/superstorm-psd/tree/main/templates">模板源文件与用法</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/issues/new?template=bug.md">反馈字体或图层问题</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/tag/v0.4.0">v0.4.0 · MIT</a></footer>
+<script>
+const demo = document.getElementById("demo");
+const modes = demo.querySelectorAll("[data-mode]");
+const rows = demo.querySelectorAll("[data-layer]");
+const sheet = demo.querySelector(".sheet");
+function changeView(mode) {
+  modes.forEach(button => {
+    const id = button.dataset.mode;
+    button.setAttribute("aria-pressed", String(id === mode));
+    document.getElementById(id).hidden = id !== mode;
+    document.getElementById("inspector-" + id).hidden = id !== mode;
+  });
+  sheet.setAttribute("aria-label", mode === "layers"
+    ? Array.from(rows).filter(row => row.getAttribute("aria-pressed") === "true")
+        .map(row => row.textContent.trim().replace(/^T/, "")).join("、") || "透明画布"
+    : document.getElementById(mode).alt);
+}
+function reveal(row, visible) {
+  document.getElementById(row.dataset.layer).hidden = !visible;
+  row.setAttribute("aria-pressed", String(visible));
+}
+rows.forEach(row => row.addEventListener("click", () => {
+  reveal(row, row.getAttribute("aria-pressed") !== "true");
+  changeView("layers");
+}));
+modes.forEach(button => button.addEventListener("click", () => changeView(button.dataset.mode)));
+demo.querySelectorAll(".back").forEach(button => button.addEventListener("click", () => {
+  changeView("layers");
+  demo.querySelector('[data-mode="layers"]').focus({preventScroll:true});
+}));
+document.getElementById("reset").addEventListener("click", () => {
+  rows.forEach(row => reveal(row, true));
+  changeView("layers");
+});
+</script>
+</body>
+</html>

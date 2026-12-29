@@ -1,4 +1,4 @@
-"""Local template editor and layer inspector for Superstorm PSD."""
+"""Local image splitter, template editor and inspector for Superstorm PSD."""
 import json
 from queue import Queue
 import sys
@@ -9,6 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext
 from PIL import Image, ImageTk
 from superstorm_psd import __version__, build, inspect_psd, scan_fonts, write_font_csv
+from split_window import SplitWindow
 
 PAPER, INK, ACCENT = "#f5f5ef", "#17293c", "#045abb"
 FONT = "Microsoft YaHei UI"
@@ -23,7 +24,6 @@ class Studio:
         self.root = root
         root.title(f"Superstorm PSD  ·  {__version__}")
         root.configure(bg=PAPER)
-        root.minsize(760, 510)
         root.geometry("940x620")
         root.columnconfigure(1, weight=1)
         root.rowconfigure(1, weight=1)
@@ -32,7 +32,10 @@ class Studio:
         tk.Label(head, text="Superstorm   /   PSD", font=(FONT, 16, "bold"),
                  fg="white", bg=INK).pack(side="left")
         self.button(head, "Inspect PSD   检查图层", self.inspect, INK).pack(side="right")
-        self.button(head, "Fonts   字体清单", self.fonts, ACCENT).pack(side="right", padx=6)
+        self.button(head, "Fonts   字体清单", self.fonts, INK).pack(side="right", padx=6)
+        self.button(head, "Split   图片拆层", self.split, ACCENT).pack(side="right")
+        # Keep the last packed action visible with larger Windows system fonts.
+        root.after_idle(lambda: root.minsize(max(760, head.winfo_reqwidth()), 510))
         panel = tk.Frame(root, padx=20, pady=18, bg=PAPER)
         panel.grid(row=1, column=0, sticky="nsew")
         self.button(panel, "Open template   选择模板", self.choose, INK).pack(fill="x")
@@ -124,6 +127,9 @@ class Studio:
                 messagebox.showwarning("Review   请复核", "\n".join(report["warnings"]))
         except Exception as e:
             messagebox.showerror("Export",str(e))
+
+    def split(self):
+        SplitWindow(self.root, BASE, self.button)
 
     def fonts(self):
         FontWindow(self.root)
@@ -245,7 +251,9 @@ class FontWindow:
                 messagebox.showerror("CSV", str(exc), parent=self.dialog)
 
 
-def self_test(root):
+def self_test(root, check_model=False):
+    from image_split import split_image
+
     root.withdraw()
     messagebox.showerror = lambda *a, **kw: sys.exit(1)
     studio = Studio(root)
@@ -264,14 +272,31 @@ def self_test(root):
                 name + ".psd" for name in PRESETS}:
             return 1
         write_font_csv(report, Path(tmp)/"fonts.csv")
+        source, output = Path(tmp)/"flat.png", Path(tmp)/"layers.psd"
+        image = Image.new("RGB", (600, 420), "white")
+        image.paste("#225599", (60, 90, 240, 295))
+        image.paste("#aa4422", (340, 110, 500, 320))
+        image.save(source)
+        split = split_image(source, output, ocr=False, mode="flat")
+        if len(split["layers"]) < 3 or not output.with_suffix(".png").is_file():
+            return 1
+        if check_model:
+            # Explicit integration check, with a local model and Chinese OCR installed.
+            example = next(BASE/p/"split-input.png" for p in ("demo", "docs")
+                           if (BASE/p/"split-input.png").is_file())
+            ai = split_image(example, Path(tmp)/"example.psd")
+            if ai["method"] != "u2netp" or ai["objects"] != 1:
+                return 1
+            if [r["text"] for r in ai["layers"] if r["kind"] == "type"] != ["LUMA", "柔光台灯"]:
+                return 1
     return 0
 
 
 if __name__=="__main__":
     window=tk.Tk()
-    if sys.argv[1:] == ["--self-test"]:
+    if sys.argv[1:] in (["--self-test"], ["--self-test-ai"]):
         try:
-            sys.exit(self_test(window))
+            sys.exit(self_test(window, sys.argv[1] == "--self-test-ai"))
         finally:
             window.destroy()
     studio = Studio(window)

@@ -20,7 +20,7 @@ from psd_tools.psd.layer_and_mask import ChannelData, ChannelInfo
 
 from psd_fonts import scan_fonts, write_font_csv
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z_0-9]*)\}")
 MAX_PIXELS = 18_000_000
 
@@ -144,7 +144,7 @@ def _prepare(manifest, variables):
         raise ValueError("Use a canvas up to 18 MP and 1–100 layers")
     doc = ps.LayeredFile_8bit(ps.enum.ColorMode.rgb, width, height)
     canvas = Image.new("RGBA", (width, height))
-    native, text_tiles, expected, warnings = [], {}, [], []
+    native, tiles, expected, warnings = [], {}, [], []
     budget = 80_000_000
     for item in layers:
         if not isinstance(item, dict):
@@ -163,7 +163,6 @@ def _prepare(manifest, variables):
         kind, text = item.get("type"), None
         if kind == "text":
             layer, tile, text = _text(item, (x,y,w,h), values, warnings)
-            text_tiles[name] = (x, y, tile)
         else:
             if kind == "image":
                 tile = _image(source.parent, _replace(item.get("path"), values),
@@ -177,11 +176,12 @@ def _prepare(manifest, variables):
             layer = ps.ImageLayer_8bit(planes, name, width=w, height=h,
                                       pos_x=x + w//2, pos_y=y + h//2)
         native.append(layer)
+        tiles[name] = (x, y, tile if kind == "text" else None)
         canvas.alpha_composite(tile, (x, y))
         expected.append({"name":name, "kind":"type" if kind=="text" else "pixel", "text":text})
     for layer in reversed(native):
         doc.add_layer(layer)
-    return doc, canvas, text_tiles, expected, warnings
+    return doc, canvas, tiles, expected, warnings
 
 
 def _write_cached(raw, path, canvas, tiles):
@@ -202,7 +202,14 @@ def _write_cached(raw, path, canvas, tiles):
         # Omit the override so Photoshop uses the standard 100% fill.
         if Tag.BLEND_FILL_OPACITY in layer.tagged_blocks:
             del layer.tagged_blocks[Tag.BLEND_FILL_OPACITY]
+        x, y, tile = tiles[name]
         if layer.kind != "type":
+            # The native writer rounds half-pixel centers near the left and
+            # top edges. Preserve the exact integer origin of the source tile.
+            record = layer._record
+            record.right = x + (record.right - record.left)
+            record.bottom = y + (record.bottom - record.top)
+            record.left, record.top = x, y
             continue
         engine = layer._data.text_data[b"EngineData"]
         if isinstance(engine.value, bytes):
@@ -210,7 +217,6 @@ def _write_cached(raw, path, canvas, tiles):
             engine.value = engine.value.replace(b"/Children []", b"/Children [ ]")
         # PhotoshopAPI supplies the native TySh descriptor. Add its missing
         # RGBA preview channels so non-typesetting readers can see the label.
-        x, y, tile = tiles[name]
         record = layer._record
         record.left, record.top = x, y
         record.right, record.bottom = x + tile.width, y + tile.height
@@ -255,6 +261,10 @@ def build(manifest, output, variables=None):
     """Write two new files and return independently verified layer metadata."""
     psd, png = _targets(output)
     doc, canvas, tiles, expected, warnings = _prepare(manifest, variables)
+    return _save_prepared(psd, png, doc, canvas, tiles, expected, warnings)
+
+
+def _save_prepared(psd, png, doc, canvas, tiles, expected, warnings):
     psd.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
         raw, final, proof = [Path(temp)/name for name in ("raw.psd","out.psd","preview.png")]
@@ -302,6 +312,19 @@ def main():
     create.add_argument("output")
     create.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     sub.add_parser("inspect").add_argument("path")
+    split = sub.add_parser("split", help="Separate a local PNG, JPEG or WebP into editable layers")
+    split.add_argument("source")
+    split.add_argument("output")
+    method = split.add_mutually_exclusive_group()
+    method.add_argument("--flat", action="store_true", help="Skip AI and separate simple shapes")
+    method.add_argument("--model", help="Path to a verified U2NetP ONNX file")
+    ocr = split.add_mutually_exclusive_group()
+    ocr.add_argument("--no-ocr", action="store_true")
+    ocr.add_argument("--regions", help="Use a JSON array of text boxes instead of OCR")
+    ocr.add_argument("--language", default="auto", help="OCR language, e.g. zh or en")
+    split.add_argument("--set", action="append", default=[], metavar="N=TEXT",
+                       help="Replace detected text line N, starting at 1. Blank keeps pixels.")
+    sub.add_parser("install-model", help="Download and verify U2NetP from the rembg release")
     fonts = sub.add_parser("fonts", help="List PSD type runs and fonts without opening Photoshop")
     fonts.add_argument("inputs", nargs="+", help="PSD files and/or folders, including subfolders")
     fonts.add_argument("-o", "--output", help="Also save a new UTF-8 CSV (no overwrite)")
@@ -312,6 +335,15 @@ def main():
     try:
         if args.command == "build":
             info = build(args.manifest, args.output, dict(v.split("=", 1) for v in args.set))
+        elif args.command == "split":
+            from image_split import split_image
+            info = split_image(args.source, args.output, ocr=not args.no_ocr,
+                               model=args.model, mode="flat" if args.flat else "auto",
+                               language=args.language, corrections=args.set,
+                               regions=_load(args.regions) if args.regions else None)
+        elif args.command == "install-model":
+            from model_setup import install_model
+            info = {"model": str(install_model())}
         elif args.command == "inspect":
             info = inspect_psd(args.path)
         elif args.command == "fonts":
