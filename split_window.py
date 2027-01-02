@@ -7,7 +7,7 @@ from tkinter import filedialog, messagebox, scrolledtext, ttk
 
 import numpy as np
 from PIL import Image, ImageTk
-from export_status import ExportStatus
+from export_status import ExportStatus, short_name
 
 INK, PAPER, BLUE, MUTED = "#17293c", "#f5f5ef", "#045abb", "#526473"
 FONT = "Microsoft YaHei UI"
@@ -126,7 +126,6 @@ class SplitWindow:
         self.count = label("02    校对文字", INK, 12, True)
         label("每行可改字。清空该行可保留原来的像素文字。", MUTED, 9)
         self.fields = tk.Canvas(side, width=panel_width, height=66, bg=PAPER, highlightthickness=0)
-        self.fields.pack(fill="both", expand=True, pady=(6, 0))
         self.scroll = ttk.Scrollbar(self.fields, command=self.fields.yview)
         self.scroll.place(relx=1, anchor="ne", relheight=1)
         self.fields.configure(yscrollcommand=self.scroll.set)
@@ -141,6 +140,8 @@ class SplitWindow:
         self.notes = scrolledtext.ScrolledText(side, height=3, width=30, wrap="word", relief="flat",
                                              bg=PAPER, fg=MUTED, font=(FONT, 9))
         self.notes.pack(side="bottom", fill="x")
+        # Keep the export button and review notes visible when the editor is short.
+        self.fields.pack(fill="both", expand=True, pady=(6, 0))
         win.bind("<MouseWheel>", lambda e: self.fields.yview_scroll(-1 if e.delta > 0 else 1, "units")
                  if e.widget != self.notes else None)
         self.show_notes([])
@@ -151,8 +152,9 @@ class SplitWindow:
         self.refresh()
         win.update_idletasks()
         height = max(560, win.winfo_reqheight())
-        win.minsize(max(790, side.winfo_reqwidth()+320), height)
-        win.geometry(f"{max(984, side.winfo_reqwidth()+570)}x{max(662, height+70)}")
+        minimum = height + self.status.banner_height()
+        win.minsize(max(790, side.winfo_reqwidth()+320), minimum)
+        win.geometry(f"{max(984, side.winfo_reqwidth()+570)}x{max(662, height+70, minimum)}")
 
     def choose(self):
         name = filedialog.askopenfilename(parent=self.dialog, filetypes=[
@@ -351,7 +353,7 @@ class SplitWindow:
         self.saved_texts = [entry.get() for entry in self.entries]
         self.show_notes([*self.plan.warnings, *report.get("warnings", [])])
         count = sum(layer["kind"] == "type" for layer in report["layers"])
-        self.status.saved(f"已保存   ·   {len(report['layers'])} 层，含 {count} 行可编辑文字   ·   {output.name[:34]}  +  PNG")
+        self.status.saved(f"已保存   ·   {len(report['layers'])} 层，含 {count} 行可编辑文字   ·   {short_name(output, 20)}  +  PNG")
 
     def close(self):
         if not self.busy and self.confirm_reset():

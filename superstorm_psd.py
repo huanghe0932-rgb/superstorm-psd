@@ -20,7 +20,7 @@ from psd_tools.psd.layer_and_mask import ChannelData, ChannelInfo
 
 from psd_fonts import scan_fonts, write_font_csv
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z_0-9]*)\}")
 MAX_PIXELS = 18_000_000
 

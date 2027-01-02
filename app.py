@@ -10,7 +10,7 @@ from tkinter import filedialog, messagebox, scrolledtext
 from PIL import Image, ImageTk
 from superstorm_psd import __version__, build, inspect_psd, scan_fonts, write_font_csv
 from split_window import SplitWindow
-from export_status import ExportStatus
+from export_status import ExportStatus, short_name
 
 PAPER, INK, ACCENT = "#f5f5ef", "#17293c", "#045abb"
 FONT = "Microsoft YaHei UI"
@@ -118,15 +118,16 @@ class Studio:
         path=filedialog.asksaveasfilename(defaultextension=".psd",filetypes=[("PSD","*.psd")])
         if not path:
             return
-        self.status.link.grid_remove()
+        self.status.set("正在导出 PSD 和 PNG…")
         try:
             dest=Path(path)
             report=build(self.path,dest,{k:v.get() for k,v in self.inputs.items()})
             self.show(dest.with_suffix(".png"))
-            self.status.saved(f"Saved   已保存  ·  {dest.name}   +   {dest.stem}.png")
+            self.status.saved(f"Saved   已保存   ·   {short_name(dest)}  +  PNG")
             if report.get("warnings"):
                 messagebox.showwarning("Review   请复核", "\n".join(report["warnings"]))
         except Exception as e:
+            self.status.set("导出未完成，请检查文件后重试。")
             messagebox.showerror("Export",str(e))
 
     def split(self):

@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 APP = "Superstorm-PSD"
-VERSION = "0.4.1"
+VERSION = "0.4.2"
 DATA = ["demo", "templates", "examples"]
 DEPS = ["numpy", "Pillow", "PhotoshopAPI", "psd-tools", "attrs", "typing_extensions",
         "pyinstaller", "opencv-python-headless"]

@@ -1,6 +1,6 @@
 # Superstorm PSD · AI 图片拆层与可编辑 PSD
 
-[**下载 Windows 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.1/Superstorm-PSD-0.4.1-windows-x64.zip)　[**在线逐层查看**](https://huanghe0932-rgb.github.io/superstorm-psd/#split)　[**下载四层示例 PSD**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd)　[原图 PNG](docs/split-input.png)
+[**下载 Windows 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.2/Superstorm-PSD-0.4.2-windows-x64.zip)　[**在线逐层查看**](https://huanghe0932-rgb.github.io/superstorm-psd/#split)　[**下载四层示例 PSD**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd)　[原图 PNG](docs/split-input.png)
 
 **AI 海报只剩一张 PNG，还能单独改标题、挪商品吗？** 打开示例 PSD，双击文字层修改 LUMA，或只移动台灯。下面的动图使用导出的真实图层和 Photoshop 改稿结果。
 
@@ -34,7 +34,9 @@ python superstorm_psd.py split "ComfyUI_00001_.png" "poster.psd"
 
 如果这次改稿帮你省了时间，欢迎点仓库右上角的 **Star** 收藏项目。遇到拆层问题也可以[提交反馈](https://github.com/huanghe0932-rgb/superstorm-psd/issues)，请勿上传客户原图或含工作流信息的私有素材。
 
-If it helped, a GitHub **Star** is welcome. Download, editing and export work without one.
+导出成功后可选「去 GitHub 点 Star」打开仓库，或点「暂时跳过」。两种选择都不会影响文件，当前窗口之后不再提示。应用不会自动点星。
+
+If it helped, a GitHub **Star** is welcome. Download, editing and export work without one. Skip the invitation to hide it for the rest of the current editor window.
 
 ### Local processing and model setup
 
@@ -71,7 +73,7 @@ Check the reported method and warnings. The model detects salient subjects. Touc
 
 <br clear="right">
 
-[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.1/Superstorm-PSD-0.4.1-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
+[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.2/Superstorm-PSD-0.4.2-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
 
 **可编辑文字 PSD 生成器**　下载 Windows 版并完整解压，打开 **Superstorm-PSD.exe**，选一款模板，改标题，导出 PSD 和 PNG。已有 Photoshop 的用户也可直接下载模板包，在文字图层上改字。[查看新模板](templates/)
 

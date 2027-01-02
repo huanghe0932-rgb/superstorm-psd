@@ -48,6 +48,51 @@ class ExportStatusTests(unittest.TestCase):
         link.invoke()
         self.browser.assert_called_once_with("https://github.com/huanghe0932-rgb/superstorm-psd")
         self.assertFalse(link.winfo_manager())
+        studio.status.saved("next.psd")
+        self.assertFalse(studio.status.banner.winfo_manager())
+        self.browser.assert_called_once()
+
+    def test_skip_keeps_receipt_and_next_export_works_without_prompt(self):
+        studio = app.Studio(self.root)
+        status = studio.status
+        self.assertFalse(status.banner.winfo_manager())
+        self.picker.return_value = str(self.dest)
+        studio.export()
+        self.assertEqual(status.banner.winfo_manager(), "grid")
+        self.assertIn("Star", status.link.cget("text"))
+        self.assertEqual(status.skip.cget("text"), "暂时跳过")
+        saved = status.get()
+        status.skip.invoke()
+        self.assertFalse(status.banner.winfo_manager())
+        self.assertEqual(status.get(), saved)
+        self.assertTrue(self.dest.is_file())
+        second = self.dest.with_name("海报" * 30 + "-第二版.PSD")
+        self.picker.return_value = str(second)
+        studio.export()
+        self.assertTrue(second.is_file())
+        self.assertTrue(second.with_suffix(".png").is_file())
+        self.assertIn("…", status.get())
+        self.assertIn("-第二版.PSD", status.get())
+        self.assertFalse(status.banner.winfo_manager())
+        self.error.assert_not_called()
+        self.browser.assert_not_called()
+
+    def test_narrow_banner_keeps_both_actions_and_restores_invitation(self):
+        status = app.Studio(self.root).status
+        status.saved("saved.psd")
+        self.root.update_idletasks()
+        event = tk.Event()
+        event.width = status.link.winfo_reqwidth() + status.skip.winfo_reqwidth() + 48
+        status.fit(event)
+        self.assertFalse(status.invite.winfo_manager())
+        self.assertEqual(status.link.winfo_manager(), "grid")
+        self.assertEqual(status.skip.winfo_manager(), "grid")
+        event.width += status.invite.winfo_reqwidth()
+        status.fit(event)
+        self.assertEqual(status.invite.winfo_manager(), "grid")
+        status.set("working")
+        self.assertFalse(status.banner.winfo_manager())
+        self.browser.assert_not_called()
 
     def test_browser_failure_preserves_saved_message(self):
         studio = app.Studio(self.root)
@@ -57,6 +102,8 @@ class ExportStatusTests(unittest.TestCase):
             studio.status.link.invoke()
             self.assertEqual(studio.status.get(), "saved.psd")
             self.assertEqual(studio.status.link.winfo_manager(), "grid")
+            self.assertEqual(studio.status.banner.winfo_manager(), "grid")
+            self.assertIn("重试", studio.status.link.cget("text"))
         self.error.assert_not_called()
         studio.load(app.PRESETS["Tide"])
         self.assertFalse(studio.status.link.winfo_manager())
@@ -65,6 +112,8 @@ class ExportStatusTests(unittest.TestCase):
             studio.export()
         self.error.assert_called_once()
         self.assertFalse(studio.status.link.winfo_manager())
+        self.assertFalse(studio.status.banner.winfo_manager())
+        self.assertIn("未完成", studio.status.get())
         self.assertEqual(self.browser.call_count, 2)
 
     def test_split_shows_link_only_after_success(self):
@@ -98,8 +147,10 @@ class ExportStatusTests(unittest.TestCase):
         self.assertTrue(self.dest.is_file())
         self.assertIn(self.dest.name, window.status.get())
         self.assertEqual(link.winfo_manager(), "grid")
+        self.assertEqual(window.status.banner.winfo_manager(), "grid")
         window.export()  # Existing output must not be overwritten.
         self.assertFalse(link.winfo_manager())
+        self.assertFalse(window.status.banner.winfo_manager())
         wait()
         self.error.assert_called_once()
         self.assertFalse(link.winfo_manager())
