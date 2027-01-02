@@ -7,6 +7,7 @@ from tkinter import filedialog, messagebox, scrolledtext, ttk
 
 import numpy as np
 from PIL import Image, ImageTk
+from export_status import ExportStatus
 
 INK, PAPER, BLUE, MUTED = "#17293c", "#f5f5ef", "#045abb", "#526473"
 FONT = "Microsoft YaHei UI"
@@ -143,12 +144,10 @@ class SplitWindow:
         win.bind("<MouseWheel>", lambda e: self.fields.yview_scroll(-1 if e.delta > 0 else 1, "units")
                  if e.widget != self.notes else None)
         self.show_notes([])
-        foot = tk.Frame(win, bg=PAPER, padx=18, pady=4)
-        foot.grid(row=2, column=0, columnspan=2, sticky="ew")
-        self.progress = ttk.Progressbar(foot, mode="indeterminate", length=135)
-        self.status = tk.StringVar(win, value="打开一张图片，自动分析后可校对识别结果。")
-        tk.Label(foot, textvariable=self.status, font=(FONT, 10), fg=INK, bg=PAPER,
-                 anchor="w").pack(side="left", pady=(0, 10))
+        self.status = ExportStatus(win, PAPER, INK, BLUE, FONT)
+        self.status.grid(row=2, column=0, columnspan=2, sticky="ew", padx=18, pady=(4, 14))
+        self.progress = ttk.Progressbar(self.status, mode="indeterminate", length=135)
+        self.status.set("打开一张图片，自动分析后可校对识别结果。")
         self.refresh()
         win.update_idletasks()
         height = max(560, win.winfo_reqheight())
@@ -246,7 +245,7 @@ class SplitWindow:
         self.busy = True
         self.refresh()
         self.status.set(status)
-        self.progress.pack(side="right", pady=(0, 10))
+        self.progress.grid(row=0, column=1)
         self.progress.start()
         results = Queue()
 
@@ -264,7 +263,7 @@ class SplitWindow:
                 return
             self.busy = False
             self.progress.stop()
-            self.progress.pack_forget()
+            self.progress.grid_remove()
             self.refresh()
             if error:
                 self.status.set("未完成，请检查文件及分离选项后重试。")
@@ -352,7 +351,7 @@ class SplitWindow:
         self.saved_texts = [entry.get() for entry in self.entries]
         self.show_notes([*self.plan.warnings, *report.get("warnings", [])])
         count = sum(layer["kind"] == "type" for layer in report["layers"])
-        self.status.set(f"已保存   ·   {len(report['layers'])} 层，含 {count} 行可编辑文字   ·   {output.name[:34]}  +  PNG")
+        self.status.saved(f"已保存   ·   {len(report['layers'])} 层，含 {count} 行可编辑文字   ·   {output.name[:34]}  +  PNG")
 
     def close(self):
         if not self.busy and self.confirm_reset():

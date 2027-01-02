@@ -35,17 +35,56 @@ p{color:#595752}
 svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
 nav,footer,.brand,.menu,.actions,.section-head,figcaption,.bar,.modes,.layer-head,.row,.cta{display:flex;align-items:center}
 nav,footer,.section-head,figcaption,.bar,.layer-head{justify-content:space-between}
-nav{height:78px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);height:78px;border-bottom:1px solid var(--line)}
 nav a,footer a,.cta{text-decoration:none}
 .brand{font:bold 22px/1 Arial,sans-serif;letter-spacing:-.9px;gap:11px}
 .brand svg{width:31px;height:31px;stroke:none}
 .menu{gap:clamp(18px,3vw,40px);font-size:14px;font-weight:600}
-.menu a:last-child{border-left:1px solid var(--line);padding-left:24px}
+[id]{scroll-margin-top:90px}
+.star,.transport,.transport button{display:flex;align-items:center}
+.star{padding:8px 14px;gap:7px;border-radius:8px;border:1px solid #d6b272;background:#fff5d8;white-space:nowrap}
+.star svg{fill:#ffc24f;stroke:#573c17}
+.star:hover{background:#ffedb5;color:var(--ink)}
+.support{margin-top:19px;font-size:14px;color:var(--muted)}
+.support a{color:var(--red);font-weight:600}
+.transport{padding:9px 15px;gap:16px;position:relative;border-top:1px solid var(--line);font-size:13px}
+.transport button{gap:6px;flex:none;padding:5px 11px 5px 8px;font-weight:600;color:var(--red);border-radius:6px;background:#fff0eb}
+.transport button:hover{background:#ffddd4}
+.transport button svg{fill:currentColor;width:16px;height:16px}
+.transport button[aria-pressed=true] .play,.transport button[aria-pressed=false] .pause{display:none}
+.transport .progress{position:absolute;inset:-2px 0 auto;height:2px;background:var(--red);transform-origin:left;transform:scaleX(0)}
+#caption{font-size:13px;line-height:1.5}
+.desk .inspector{grid-area:1/2}
+.desk .inspector[hidden]{display:flex!important;visibility:hidden}
+.sheet{overflow:hidden}
+.demo-focus{color:var(--red);box-shadow:inset 3px 0 var(--red);background:#fff1e9}
+@media(prefers-reduced-motion:no-preference){
+ .progress{transition:transform .34s ease}
+ .sheet #object{transition:transform .75s cubic-bezier(.22,.74,.1,1)}
+}
+@media(max-width:650px){
+ .menu a[href="#templates"]{display:none}
+ .menu .star{padding:7px 9px;gap:5px}
+ .transport{gap:9px;padding:8px 9px;min-height:59px;order:-1;border-top:0;border-bottom:1px solid var(--line)}
+ .transport .progress{top:auto;bottom:-1px}
+ .workspace{display:flex;flex-direction:column}
+ .workspace .bar{order:-2}
+ #caption{font-size:12px}
+ .transport button{font-size:12px;padding:8px}
+ .support{font-size:13px;margin-top:12px}
+ [id]{scroll-margin-top:68px}
+}
+@media(max-width:390px){
+ .star .wide{display:none}
+ .menu .star{padding:6px 8px}
+ .menu .language{font-size:12px}
+ nav .brand{font-size:16px}
+}
 .hero{display:grid;grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);gap:clamp(28px,4vw,65px);align-items:center;padding:clamp(40px,5vw,78px) 0}
 .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font:600 12px/1.5 var(--mono);letter-spacing:.11em}
 .kicker:before{content:"";width:24px;height:2px;background:currentColor}
 h1{font-size:clamp(39px,4.4vw,66px);line-height:1.2;letter-spacing:-.054em;margin:22px 0}
-h1 span{color:var(--red);letter-spacing:-.04em}
+h1 span:last-child{color:var(--red);letter-spacing:-.04em}
 .lead{font-size:clamp(16px,1.25vw,19px);max-width:27em;line-height:1.86}
 .actions{gap:10px;margin:30px 0 14px;flex-wrap:wrap}
 .cta{border:1px solid #c5c2bc;border-radius:8px;justify-content:center;gap:8px;padding:13px 18px;font-weight:bold;font-size:15px;background:#fff;white-space:nowrap}
@@ -133,7 +172,6 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);font-size:14px;gap:1
  .brand svg{width:25px;height:25px}
  .menu{gap:13px;font-size:13px}
  .menu a:first-child,.menu a:nth-child(3){display:none}
- .menu a:last-child{padding-left:12px}
  .hero{padding:28px 0 34px;gap:23px}
  .kicker{font-size:11px}
  .lead{font-size:15px;line-height:1.7}
@@ -174,6 +212,7 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);font-size:14px;gap:1
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <defs>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.4 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1z"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -182,27 +221,30 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);font-size:14px;gap:1
 </svg>
 <nav aria-label="主导航">
 <a href="#split" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m1 22 15-8 15 8-15 8z" fill="#201f1d"/><path d="m1 16 15-8 15 8-15 8z" fill="#faf9f6"/><path d="m1 13 15-8 15 8-15 8z" fill="#201f1d"/><path d="m1 9 15-8 15 8-15 8z" fill="#ce321d"/></svg>Superstorm PSD</a>
-<div class="menu"><a href="#start">快速上手</a><a href="#templates">免费模板</a><a href="#fonts">字体清单</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd">GitHub ↗</a></div>
+<div class="menu"><a href="#start" data-en="Quick start">快速上手</a><a href="#templates" data-en="Templates">免费模板</a><a href="#fonts" data-en="Fonts">字体清单</a>
+<a href="?lang=en#split" class="language" hreflang="en" lang="en" hidden>EN</a>
+<a class="star" aria-label="去 GitHub 为项目点 Star" href="https://github.com/huanghe0932-rgb/superstorm-psd" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#star"/></svg><span><span class="wide">GitHub </span>Star ↗</span></a></div>
 </nav>
 <main>
 <header class="hero" id="split">
 <div>
-<div class="kicker" lang="en">IMAGE TO PSD &nbsp; / &nbsp; v0.4.0</div>
-<h1>把 AI 图片拆成<br>可编辑的 <span>PSD</span></h1>
-<p class="lead">手里只有一张海报，也能单独改字、挪动主体。Superstorm PSD 在本机分离背景和主体，把识别成功的文字重建为 Photoshop 文字层。</p>
+<div class="kicker" lang="en">IMAGE TO PSD &nbsp; / &nbsp; v0.4.1</div>
+<h1><span data-en="AI image to">把 AI 图片拆成</span><br><span data-en="editable ">可编辑的 </span><span>PSD</span></h1>
+<p class="lead" data-en="Move a product or change a headline. Superstorm PSD separates the subject from its background and turns recognized text into Photoshop type layers on your PC.">只有一张海报，也能改标题、挪商品。在本机分离主体和背景，把识别到的文字转成 Photoshop 文字层。</p>
 <div class="actions">
-<a class="cta primary" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip"><svg aria-hidden="true"><use href="#download"/></svg>下载 Windows 版</a>
-<a class="cta" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd"><svg aria-hidden="true"><use href="#download"/></svg>下载示例 PSD</a>
+<a class="cta primary" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.1/Superstorm-PSD-0.4.1-windows-x64.zip"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Windows x64">下载 Windows 版</span></a>
+<a class="cta" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Sample PSD">下载示例 PSD</span></a>
 </div>
-<p class="meta">Windows x64 免安装 &nbsp; · &nbsp; MIT 开源 &nbsp; · &nbsp; 图片不上传</p>
+<p class="meta" data-en="Portable · MIT license · No image uploads">Windows x64 免安装 &nbsp; · &nbsp; MIT 开源 &nbsp; · &nbsp; 图片不上传</p>
+<p class="support"><span data-en="Found it useful? ">用得顺手？欢迎到 </span><a href="https://github.com/huanghe0932-rgb/superstorm-psd" target="_blank" rel="noopener noreferrer" data-en="Star the project on GitHub ↗">GitHub 点个 Star ↗</a><span data-en=""> 支持项目。</span></p>
 </div>
 <div class="workspace" id="demo" role="region" aria-label="LUMA 四层 PSD 交互示例">
 <div class="bar">
 <strong><svg aria-hidden="true"><use href="#stack"/></svg>LUMA.psd</strong>
 <div class="modes" role="group" aria-label="对比视图">
-<button data-mode="original" aria-pressed="false">原图</button>
-<button data-mode="layers" aria-pressed="true">拆层</button>
-<button data-mode="after" aria-pressed="false">修改后</button>
+<button data-mode="original" aria-pressed="false" data-en="Input">原图</button>
+<button data-mode="layers" aria-pressed="true" data-en="Layers">拆层</button>
+<button data-mode="after" aria-pressed="false" data-en="Edited">修改后</button>
 </div>
 </div>
 <div class="desk">
@@ -220,69 +262,108 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);font-size:14px;gap:1
 </div>
 <aside class="inspector" id="inspector-layers" aria-label="图层面板">
 <div>
-<div class="layer-head"><span>图层 · 4</span><button id="reset">还原</button></div>
+<div class="layer-head"><span data-en="4 layers">图层 · 4</span><button id="reset" data-en="Reset">还原</button></div>
 <div role="group" aria-label="图层可见性">
 <button class="row" data-layer="zh" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb" aria-hidden="true">T</span>柔光台灯</button>
 <button class="row" data-layer="title" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb" aria-hidden="true">T</span>LUMA</button>
-<button class="row" data-layer="object" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb subject" aria-hidden="true"></span>台灯主体</button>
-<button class="row" data-layer="bg" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb bg" aria-hidden="true"></span>背景</button>
+<button class="row" data-layer="object" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb subject" aria-hidden="true"></span><span data-en="Lamp">台灯主体</span></button>
+<button class="row" data-layer="bg" aria-pressed="true"><svg aria-hidden="true"><use class="eye" href="#eye"/><use class="off" href="#off"/></svg><span class="thumb bg" aria-hidden="true"></span><span data-en="Backdrop">背景</span></button>
 </div>
 </div>
-<p class="note">点眼睛隐藏图层。选「修改后」看改字和移动效果。</p>
+<p class="note" data-en="Toggle a layer or choose Edited to see the Photoshop result.">点眼睛隐藏图层。选「修改后」看改字和移动效果。</p>
 </aside>
 <aside class="inspector" id="inspector-original" aria-label="原图信息" hidden>
 <div class="info">
-<h3>一张平面图</h3>
+<h3 data-en="Flat source">一张平面图</h3>
 <p>PNG<br>1122 × 1402 px</p>
-<p>用同一张图在本机试一次图片拆层。</p>
-<p><a download="LUMA.png" href="split-input.png">下载原图 ↓</a></p>
+<p data-en="Try this file in the desktop app.">用同一张图在本机试一次图片拆层。</p>
+<p><a download="LUMA.png" href="split-input.png" data-en="Get PNG ↓">下载原图 ↓</a></p>
 </div>
-<button class="back">查看图层 →</button>
+<button class="back" data-en="View layers →">查看图层 →</button>
 </aside>
 <aside class="inspector" id="inspector-after" aria-label="编辑记录" hidden>
 <div class="info">
-<h3>Photoshop 改稿</h3>
-<p>英文标题<br><b>LUMA → NOVA</b></p>
-<p>中文改为<br><b>暖光台灯</b></p>
-<p>台灯主体<br><b>向右移动 72 px</b></p>
+<h3 data-en="Photoshop edits">Photoshop 改稿</h3>
+<p><span data-en="Headline">英文标题</span><br><b>LUMA → NOVA</b></p>
+<p><span data-en="New subtitle">中文改为</span><br><b>暖光台灯</b></p>
+<p><span data-en="Lamp">台灯主体</span><br><b data-en="72 px right">向右移动 72 px</b></p>
 </div>
-<button class="back">返回图层 ↩</button>
+<button class="back" data-en="Back to layers ↩">返回图层 ↩</button>
 </aside>
+</div>
+<div class="transport" hidden>
+<div class="progress" aria-hidden="true"></div>
+<button id="play-demo" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4v16l13-8z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+<span>播放演示</span></button>
+<p id="caption" role="status">一张 PNG 拆成四层，再改字、挪台灯。</p>
 </div>
 </div>
 </header>
 <section id="start">
-<h2>从一张图到分层文件</h2>
+<h2 data-en="From a single image to a layered file">从一张图到分层文件</h2>
 <ol class="steps">
-<li><h3><b>01</b>打开图片</h3><p>解压后运行 Superstorm-PSD.exe，点「图片拆层」。打开 PNG、JPG、WebP，或用<a href="split-input.png" download="LUMA.png" class="link">这张台灯海报</a>试试。</p></li>
-<li><h3><b>02</b>检查主体和文字</h3><p>纯色背景可直接拆。复杂图片可点「获取 AI 模型」，首次确认后下载 U²-NetP（约 4.6 MB），再点「重新分析」。OCR 需本机安装相应语言包。</p></li>
-<li><h3><b>03</b>导出 PSD 和 PNG</h3><p>逐行改正识别结果，清空某行可保留原字像素。识别结果、字体和被遮挡的背景可能需要调整。主体为可移动的像素图层。</p></li>
+<li><h3><b>01</b><span data-en="Open a poster">打开图片</span></h3><p><span data-en="Extract the ZIP, run Superstorm-PSD.exe and select Split (图片拆层). Open a PNG, JPG or WebP, or try ">解压后运行 Superstorm-PSD.exe，点「图片拆层」。打开 PNG、JPG、WebP，或用</span><a href="split-input.png" download="LUMA.png" class="link" data-en="the sample PNG">这张台灯海报</a><span data-en=". Using ComfyUI? Export a PNG and open it in this standalone Windows app.">试试。使用 ComfyUI 时，先导出 PNG，再用这个独立工具打开。</span></p></li>
+<li><h3><b>02</b><span data-en="Check the layers">检查主体和文字</span></h3><p data-en="Plain backgrounds work offline. For complex images, download the optional U²-NetP model (~4.6 MB) and analyze again. Install a local OCR language pack for text.">纯色背景可直接拆。复杂图片可点「获取 AI 模型」，首次确认后下载 U²-NetP（约 4.6 MB），再点「重新分析」。OCR 需本机安装相应语言包。</p></li>
+<li><h3><b>03</b><span data-en="Export PSD and PNG">导出 PSD 和 PNG</span></h3><p data-en="Correct each line or clear it to keep the pixels. Review recognized text, approximate fonts and reconstructed areas. The subject moves as a pixel layer.">逐行改正识别结果，清空某行可保留原字像素。识别结果、字体和被遮挡的背景可能需要调整。主体为可移动的像素图层。</p></li>
 </ol>
 </section>
 <section class="gallery" id="templates">
 <div class="section-head">
-<div><h2>免费分层 PSD 模板</h2><p>每款 12 个图层，已用 Photoshop 2024 验证。<a href="#fonts">查看模板字体 ↓</a></p></div>
-<a class="cta" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip"><svg aria-hidden="true"><use href="#download"/></svg>三款免费模板</a>
+<div><h2 data-en="Free PSD templates">免费分层 PSD 模板</h2><p><span data-en="12 layers each, tested in Photoshop 2024. ">每款 12 个图层，已用 Photoshop 2024 验证。</span><a href="#fonts" data-en="See fonts ↓">查看模板字体 ↓</a></p></div>
+<a class="cta" href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Get all three">三款免费模板</span></a>
 </div>
 <div class="samples">
-<figure><a href="orbit.png" aria-label="放大查看唱片封面"><img loading="lazy" src="orbit.png" alt="光带环绕蓝紫色星球"></a><figcaption><b>Orbit</b><span>唱片封面</span></figcaption><p>1440 × 1440 px &nbsp; · &nbsp; 5 个可编辑文字层</p></figure>
-<figure id="bloom"><a href="bloom.png" aria-label="放大查看花市海报"><img loading="lazy" src="bloom.png" alt="奶油色纸面上的红黄粉色花朵"></a><figcaption><b>Bloom</b><span>花市海报</span></figcaption><p>1080 × 1350 px &nbsp; · &nbsp; 7 个可编辑文字层</p><p><a href="bloom.psd" download="bloom.psd" class="link">↓ 单独下载这张 PSD · 1.45 MB</a></p></figure>
-<figure><a href="citrus.png" aria-label="放大查看饮品促销横幅"><img loading="lazy" src="citrus.png" alt="青柠与橙子的切面插画"></a><figcaption><b>Citrus</b><span>饮品促销横幅</span></figcaption><p>1600 × 900 px &nbsp; · &nbsp; 6 个可编辑文字层</p></figure>
+<figure><a href="orbit.png" aria-label="放大查看唱片封面"><img loading="lazy" src="orbit.png" alt="光带环绕蓝紫色星球"></a><figcaption><b>Orbit</b><span data-en="Album cover">唱片封面</span></figcaption><p data-en="1440 × 1440 px · 5 editable type layers">1440 × 1440 px &nbsp; · &nbsp; 5 个可编辑文字层</p></figure>
+<figure id="bloom"><a href="bloom.png" aria-label="放大查看花市海报"><img loading="lazy" src="bloom.png" alt="奶油色纸面上的红黄粉色花朵"></a><figcaption><b>Bloom</b><span data-en="Market poster">花市海报</span></figcaption><p data-en="1080 × 1350 px · 7 editable type layers">1080 × 1350 px &nbsp; · &nbsp; 7 个可编辑文字层</p><p><a href="bloom.psd" download="bloom.psd" class="link" data-en="↓ Get this PSD · 1.45 MB">↓ 单独下载这张 PSD · 1.45 MB</a></p></figure>
+<figure><a href="citrus.png" aria-label="放大查看饮品促销横幅"><img loading="lazy" src="citrus.png" alt="青柠与橙子的切面插画"></a><figcaption><b>Citrus</b><span data-en="Drink banner">饮品促销横幅</span></figcaption><p data-en="1600 × 900 px · 6 editable type layers">1600 × 900 px &nbsp; · &nbsp; 6 个可编辑文字层</p></figure>
 </div>
 </section>
 <section id="fonts" aria-labelledby="font-title">
-<div><h2 id="font-title">交稿前，一次查清多份 PSD 用了哪些字体</h2>
-<p>在 <a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip">Windows 版</a>打开「字体清单」，多选 PSD 或选择文件夹。可复制去重后的字体名，也可导出 CSV，按图层定位具体文字。</p></div>
-<div><p><b>这三款模板有 18 个文字层，共用到 4 种字体。</b><br><a href="fonts.csv" download="Superstorm-fonts.csv" class="link">下载示例清单 CSV ↓</a></p>
-<p>文件只在本机读取，清单含原文。扫描会跳过智能对象内部内容。请另外核对字体安装情况和授权。</p></div>
+<div><h2 id="font-title" data-en="Check fonts across PSD files">交稿前，一次查清多份 PSD 用了哪些字体</h2>
+<p><span data-en="In the ">在 </span><a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.1/Superstorm-PSD-0.4.1-windows-x64.zip" data-en="Windows app">Windows 版</a><span data-en=", select 字体清单 and choose several PSDs or a folder. Copy the unique fonts or export a CSV with layer paths.">打开「字体清单」，多选 PSD 或选择文件夹。可复制去重后的字体名，也可导出 CSV，按图层定位具体文字。</span></p></div>
+<div><p><b data-en="Four fonts across 18 type layers in the three templates.">这三款模板有 18 个文字层，共用到 4 种字体。</b><br><a href="fonts.csv" download="Superstorm-fonts.csv" class="link" data-en="Get the sample CSV ↓">下载示例清单 CSV ↓</a></p>
+<p data-en="Local reports contain the original text. Scans skip the contents of smart objects. Check installed fonts and licenses separately.">文件只在本机读取，清单含原文。扫描会跳过智能对象内部内容。请另外核对字体安装情况和授权。</p></div>
 </section>
 <section class="tips">
-<div><h2>只改一张</h2><p>用 Photoshop 打开 <a href="bloom.psd" download="bloom.psd">Bloom 海报</a>。双击 Date 图层的 T 图标，把 04 / 18 改成 04 / 25，另存一份。要改标题就选 Title 层。模板不含字体，输入中文时先选中文字体，再检查字距。</p></div>
-<div><h2>同款做多个版本</h2><p>解压 Windows x64 版，打开 Superstorm-PSD.exe。选择模板，更改字段后导出到新文件名。也可以用 <a href="https://github.com/huanghe0932-rgb/superstorm-psd#command-line--命令行">JSON 批量导出</a> PSD 和 PNG。</p></div>
+<div><h2 data-en="Edit one poster">只改一张</h2><p><span data-en="In Photoshop, open ">用 Photoshop 打开 </span><a href="bloom.psd" download="bloom.psd" data-en="Bloom">Bloom 海报</a><span data-en=". Double-click the T icon on Date, change 04 / 18 to 04 / 25, and save a copy. Edit Title for the headline. Fonts are not bundled. Select a suitable font and check spacing.">。双击 Date 图层的 T 图标，把 04 / 18 改成 04 / 25，另存一份。要改标题就选 Title 层。模板不含字体，输入中文时先选中文字体，再检查字距。</span></p></div>
+<div><h2 data-en="Make variations">同款做多个版本</h2><p><span data-en="Extract the Windows x64 ZIP and open Superstorm-PSD.exe. Choose a template, edit fields and save under a new name. You can also ">解压 Windows x64 版，打开 Superstorm-PSD.exe。选择模板，更改字段后导出到新文件名。也可以用 </span><a href="https://github.com/huanghe0932-rgb/superstorm-psd#command-line--命令行" data-en="batch export">JSON 批量导出</a><span data-en=" PSD and PNG with JSON."> PSD 和 PNG。</span></p></div>
 </section>
 </main>
-<footer><a href="https://github.com/huanghe0932-rgb/superstorm-psd/tree/main/templates">模板源文件与用法</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/issues/new?template=bug.md">反馈字体或图层问题</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/tag/v0.4.0">v0.4.0 · MIT</a></footer>
+<footer><a href="https://github.com/huanghe0932-rgb/superstorm-psd/tree/main/templates" data-en="Template sources and usage">模板源文件与用法</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/issues/new?template=bug.md" data-en="Report a font or layer issue">反馈字体或图层问题</a><a href="https://github.com/huanghe0932-rgb/superstorm-psd/releases/tag/v0.4.1">v0.4.1 · MIT</a></footer>
 <script>
+const english = new URLSearchParams(location.search).get("lang") === "en";
+const language = document.querySelector(".language");
+function updateLanguageLink() {
+  const hash = ["#split","#start","#templates","#fonts","#bloom","#demo"].includes(location.hash) ? location.hash : "#split";
+  language.href = (english ? "?lang=zh" : "?lang=en") + hash;
+}
+updateLanguageLink();
+language.hidden = false;
+window.addEventListener("hashchange", updateLanguageLink);
+if (english) {
+  document.documentElement.lang = "en";
+  document.title = "AI image to editable PSD · Superstorm PSD";
+  language.textContent = "中文";
+  language.hreflang = language.lang = "zh-CN";
+  document.querySelector("nav").ariaLabel = "Navigation";
+  document.querySelector(".star").ariaLabel = "Star the project on GitHub";
+  document.querySelector("#demo").ariaLabel = "Interactive lamp poster";
+  document.querySelector(".modes").ariaLabel = "Compare";
+  document.querySelector(".layer-head + div").ariaLabel = "Visible layers";
+  document.querySelectorAll(".inspector").forEach((el,i) => {
+    el.ariaLabel = ["Layers","Source","Photoshop edits"][i];
+  });
+  document.querySelectorAll(".sheet img, figure img").forEach((el,i) => {
+    el.alt = ["Flat lamp poster","Backdrop","Red lamp","LUMA","柔光台灯",
+      "NOVA poster with a new subtitle and lamp shifted right by 72 px",
+      "Blue planet with light trails","Printed flowers","Citrus fruit"][i];
+    if (el.closest("figure")) el.parentElement.ariaLabel = "Enlarge " + el.alt;
+  });
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.dataset.en;
+  });
+}
 const demo = document.getElementById("demo");
 const modes = demo.querySelectorAll("[data-mode]");
 const rows = demo.querySelectorAll("[data-layer]");
@@ -296,13 +377,76 @@ function changeView(mode) {
   });
   sheet.setAttribute("aria-label", mode === "layers"
     ? Array.from(rows).filter(row => row.getAttribute("aria-pressed") === "true")
-        .map(row => row.textContent.trim().replace(/^T/, "")).join("、") || "透明画布"
+        .map(row => row.textContent.trim().replace(/^T/, "")).join(english ? ", " : "、") || (english ? "Transparent canvas" : "透明画布")
     : document.getElementById(mode).alt);
 }
 function reveal(row, visible) {
   document.getElementById(row.dataset.layer).hidden = !visible;
   row.setAttribute("aria-pressed", String(visible));
 }
+const play = document.getElementById("play-demo");
+const buttonText = play.querySelector("span");
+const caption = document.getElementById("caption");
+const progress = demo.querySelector(".progress");
+const lamp = document.getElementById("object");
+const say = (zh, en) => english ? en : zh;
+const intro = say("一张 PNG 拆成四层，再改字、挪台灯。", "See the layers and edits behind this poster.");
+const frames = [
+  ["original", [], "一张 PNG，标题和台灯在一起。", "One flat PNG with a headline and lamp."],
+  ["layers", ["bg"], "保留背景，隐藏台灯和两行字。", "Isolate the rebuilt backdrop."],
+  ["layers", ["bg", "object"], "打开台灯图层，它可以单独移动。", "Reveal the movable lamp."],
+  ["layers", ["bg", "object", "title"], "打开独立的 LUMA 文字层。", "Show the editable LUMA headline."],
+  ["layers", ["bg", "object", "title", "zh"], "加上中文标题，四个图层都可见。", "Add the subtitle to show all four layers."],
+  ["layers", ["bg", "title", "zh", "object"], "台灯右移 72 像素，文字不动。", "Move the lamp 72 px to the right."],
+  ["after", [], "Photoshop 改稿完成。试试开关图层。", "See the Photoshop result. Try toggling layers."]
+];
+let step = -1, timer;
+const last = frames.length - 1;
+function pauseDemo() {
+  clearTimeout(timer);
+  timer = null;
+  play.setAttribute("aria-pressed", "false");
+  buttonText.textContent = step < 0 ? say("播放演示","Play demo") :
+    step === last ? say("重播演示","Replay") : say("继续播放","Resume");
+}
+function stopDemo() {
+  if (step < 0) return;
+  step = -1;
+  pauseDemo();
+  lamp.style.transform = "";
+  progress.style.transform = "scaleX(0)";
+  rows.forEach(row => row.classList.remove("demo-focus"));
+  caption.textContent = intro;
+}
+function advance() {
+  const [mode, visible, zh, en] = frames[++step];
+  rows.forEach(row => {
+    reveal(row, mode !== "layers" || visible.includes(row.dataset.layer));
+    row.classList.toggle("demo-focus", visible[visible.length - 1] === row.dataset.layer);
+  });
+  lamp.style.transform = step === last - 1 ? "translateX(" + (72 / 1122 * 100) + "%)" : "";
+  changeView(mode);
+  caption.textContent = say(zh, en);
+  progress.style.transform = "scaleX(" + (step + 1) / frames.length + ")";
+  if (step === last) pauseDemo();
+  else timer = setTimeout(advance, 1500);
+}
+play.addEventListener("click", () => {
+  if (timer) return pauseDemo();
+  if (step === last) stopDemo();
+  play.setAttribute("aria-pressed", "true");
+  buttonText.textContent = say("暂停演示", "Pause");
+  advance();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && timer) pauseDemo();
+});
+demo.addEventListener("click", event => {
+  if (event.target.closest("button, a") && !play.contains(event.target)) stopDemo();
+}, true);
+caption.textContent = intro;
+pauseDemo();
+demo.querySelector(".transport").hidden = false;
 rows.forEach(row => row.addEventListener("click", () => {
   reveal(row, row.getAttribute("aria-pressed") !== "true");
   changeView("layers");

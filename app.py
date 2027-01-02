@@ -10,6 +10,7 @@ from tkinter import filedialog, messagebox, scrolledtext
 from PIL import Image, ImageTk
 from superstorm_psd import __version__, build, inspect_psd, scan_fonts, write_font_csv
 from split_window import SplitWindow
+from export_status import ExportStatus
 
 PAPER, INK, ACCENT = "#f5f5ef", "#17293c", "#045abb"
 FONT = "Microsoft YaHei UI"
@@ -62,9 +63,8 @@ class Studio:
         self.fields.bind("<Configure>",lambda event:area.configure(scrollregion=area.bbox("all")))
         self.preview = tk.Label(root, bg="#e1e5e6", font=(FONT,11), fg=INK, wraplength=380)
         self.preview.grid(row=1,column=1,sticky="nsew",padx=(0,20),pady=18)
-        self.status = tk.StringVar()
-        tk.Label(root,textvariable=self.status,fg=INK,bg=PAPER,font=(FONT,10)).grid(
-            row=2,column=0,columnspan=2,padx=20,pady=(0,14),sticky="w")
+        self.status = ExportStatus(root, PAPER, INK, ACCENT, FONT)
+        self.status.grid(row=2, column=0, columnspan=2, padx=20, pady=(0, 14), sticky="ew")
         self.load(PRESETS["Tide"])
 
     @staticmethod
@@ -118,11 +118,12 @@ class Studio:
         path=filedialog.asksaveasfilename(defaultextension=".psd",filetypes=[("PSD","*.psd")])
         if not path:
             return
+        self.status.link.grid_remove()
         try:
             dest=Path(path)
             report=build(self.path,dest,{k:v.get() for k,v in self.inputs.items()})
             self.show(dest.with_suffix(".png"))
-            self.status.set(f"Saved   已保存  ·  {dest.name}   +   {dest.stem}.png")
+            self.status.saved(f"Saved   已保存  ·  {dest.name}   +   {dest.stem}.png")
             if report.get("warnings"):
                 messagebox.showwarning("Review   请复核", "\n".join(report["warnings"]))
         except Exception as e:

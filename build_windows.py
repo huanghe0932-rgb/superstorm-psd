@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 APP = "Superstorm-PSD"
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 DATA = ["demo", "templates", "examples"]
 DEPS = ["numpy", "Pillow", "PhotoshopAPI", "psd-tools", "attrs", "typing_extensions",
         "pyinstaller", "opencv-python-headless"]
@@ -52,6 +52,9 @@ def main():
     shutil.copyfile(ROOT/"LICENSE", OUT/"LICENSE.txt")
     shutil.copyfile(ROOT/"docs"/"split-input.png", OUT/"demo"/"split-input.png")
     shutil.copyfile(ROOT/"README.md", OUT/"README.md")
+    (OUT/"docs").mkdir()
+    for asset in ("split-demo.gif", "split-input.png", "split-bg.png", "split-after.png"):
+        shutil.copyfile(ROOT/"docs"/asset, OUT/"docs"/asset)
     (OUT/"START-HERE.txt").write_text(
         f"{APP} {VERSION}  |  Windows x64\n\n"
         f"请先解压整个文件夹，双击 {APP}.exe。请保留 _internal 文件夹。\n"

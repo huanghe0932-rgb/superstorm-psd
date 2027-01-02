@@ -1,12 +1,14 @@
 # Superstorm PSD · AI 图片拆层与可编辑 PSD
 
-[**下载 Windows 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip)　[**在线逐层查看**](https://huanghe0932-rgb.github.io/superstorm-psd/#split)　[**下载四层示例 PSD**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd)　[原图 PNG](docs/split-input.png)
+[**下载 Windows 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.1/Superstorm-PSD-0.4.1-windows-x64.zip)　[**在线逐层查看**](https://huanghe0932-rgb.github.io/superstorm-psd/#split)　[**下载四层示例 PSD**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/LUMA-layers.psd)　[原图 PNG](docs/split-input.png)
 
-**一张 AI 生成的台灯海报，能不能单独改标题、挪台灯？** 下面左图只有一张 PNG。用本工具拆出背景、台灯和两行原生文字后，在 Photoshop 2024 里将 LUMA 改为 NOVA，将“柔光台灯”改为“暖光台灯”，把台灯向右移动 72 像素，另存并重新打开。
+**AI 海报只剩一张 PNG，还能单独改标题、挪商品吗？** 打开示例 PSD，双击文字层修改 LUMA，或只移动台灯。下面的动图使用导出的真实图层和 Photoshop 改稿结果。
 
-| 原图 · Flat PNG | 隐藏主体和文字 · Background | 改字并移动台灯 · Edited in Photoshop |
-| --- | --- | --- |
-| ![原图 LUMA](docs/split-input.png) | ![估算背景](docs/split-bg.png) | ![改后 NOVA](docs/split-after.png) |
+[![AI 海报拆层演示 · One PNG to four editable PSD layers](docs/split-demo.gif)](https://huanghe0932-rgb.github.io/superstorm-psd/#split)
+
+[Try the interactive demo in English](https://huanghe0932-rgb.github.io/superstorm-psd/?lang=en#split) · [原图](docs/split-input.png) · [补全背景](docs/split-bg.png) · [Photoshop 改稿](docs/split-after.png)
+
+示例经 Photoshop 2024 验证。把 LUMA 改成 NOVA，“柔光台灯”改成“暖光台灯”，台灯右移 72 像素，另存并重新打开后四层仍可编辑。
 
 **Turn a PNG, JPEG or WebP into an editable Photoshop document.** Open **Split** to review local OCR, inspect the cutout and background, then export a new PSD and PNG. The example above started as one AI-generated image. Windows OCR and U²-NetP recovered two editable type layers and one movable lamp over a reconstructed background. All four layers survived a Photoshop 2024 edit and reopen test.
 
@@ -19,6 +21,20 @@
 识别和导出都在本机进行。模型不会随图片自动下载。文字识别优先用 Windows 的本地语言包，识别简体中文请安装中文 OCR。没有可用的文字引擎时会保留像素文字。无模型可处理简单底色和透明图。
 
 **处理边界**　适合文字清晰、主体突出的海报和商品图。相邻或遮挡物可能合并为一层，主体是可移动的像素图层。遮挡区域由周围颜色估算，发丝、阴影、复杂纹理和透明材质需要检查。初始文字预览使用源图字形，改字时按近似字体重新排版。复杂、倾斜或低对比度文字可能漏识别。最多处理 40 行、12 个主体和 1800 万像素，不保证复原设计源文件。
+
+### 从 ComfyUI 导出的 PNG 开始 · After ComfyUI
+
+把工作流的最终图片保存为 PNG，在 Superstorm PSD 中打开这张图片。无需添加节点或上传工作流。导出后可以单独修改识别到的标题、调整主体位置。此工具只处理最终图像，无法还原节点、生成步骤或原始设计图层。
+
+Save the final image as a PNG in ComfyUI, then open the file in **Split**. Superstorm PSD runs as a separate local app. It works from pixels and does not need your workflow JSON. With the [Python setup](#run-from-source--源码版首次导出), try the same handoff from a shell.
+
+```sh
+python superstorm_psd.py split "ComfyUI_00001_.png" "poster.psd"
+```
+
+如果这次改稿帮你省了时间，欢迎点仓库右上角的 **Star** 收藏项目。遇到拆层问题也可以[提交反馈](https://github.com/huanghe0932-rgb/superstorm-psd/issues)，请勿上传客户原图或含工作流信息的私有素材。
+
+If it helped, a GitHub **Star** is welcome. Download, editing and export work without one.
 
 ### Local processing and model setup
 
@@ -55,7 +71,7 @@ Check the reported method and warnings. The model detects salient subjects. Touc
 
 <br clear="right">
 
-[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.0/Superstorm-PSD-0.4.0-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
+[**Windows x64 免安装版**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.4.1/Superstorm-PSD-0.4.1-windows-x64.zip) · [**免费分层 PSD 模板包**](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.3.0/Superstorm-PSD-Templates-0.3.0.zip) · [Editable sample PSD](https://github.com/huanghe0932-rgb/superstorm-psd/releases/download/v0.1.0/tide.psd) · [MCP](MCP.md) · [Codex skill](SKILL.md) · [MIT](LICENSE)
 
 **可编辑文字 PSD 生成器**　下载 Windows 版并完整解压，打开 **Superstorm-PSD.exe**，选一款模板，改标题，导出 PSD 和 PNG。已有 Photoshop 的用户也可直接下载模板包，在文字图层上改字。[查看新模板](templates/)
 
